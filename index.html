@@ -828,7 +828,7 @@
 
   <footer>
     <span>Performancia en la Industria SAC · Lima, Perú</span>
-    <span><span id="version-app">v50 · Airbnb trazable</span> · <button id="estado-conexion" onclick="recargarTodo()"
+    <span><span id="version-app">v51 · cada movimiento con su foto</span> · <button id="estado-conexion" onclick="recargarTodo()"
       title="Volver a pedir los datos a Supabase" style="color:inherit">Modo demostración</button></span>
   </footer>
 
@@ -1451,11 +1451,14 @@ function aplicarFiltros(filas, columnas){
 
 async function pintarIngresos(){
   const {desde, hasta} = rango();
-  // los pagos del mes y lo de Airbnb salen juntos, en paralelo
-  const [{data}, panel] = await Promise.all([
+  // los pagos del mes, lo de Airbnb, lo que falta de foto y el
+  // conteo de clips salen juntos, en paralelo
+  const [{data}, panel, falta] = await Promise.all([
     sb.from("ing_alquiler").select("*")
       .gte("fecha", desde).lte("fecha", hasta).order("fecha", {ascending:false}),
-    cargarPanelAirbnb(desde)
+    cargarPanelAirbnb(desde),
+    cargarFaltaFoto(),
+    cargarComprobantes()
   ]);
   // cada ingreso que vino de una reserva, con su liquidación al lado
   const liqDe = new Map((panel.datos?.liquidaciones || []).map(l => [l.ingreso_id, l]));
@@ -1478,6 +1481,7 @@ async function pintarIngresos(){
 
   $("contenido").innerHTML = `
     ${bandasAirbnb(panel)}
+    ${bandaFaltaFoto(falta, "ingreso")}
     ${liqMes.length ? `<div class="banda bien">
       <span><b>Airbnb este mes:</b> los huéspedes pagaron ${S(airB)}
         ${airD ? `− descuentos ${S(airD)}` : "· sin descuentos"}
@@ -1576,9 +1580,11 @@ window.guardarIngreso = async () => {
   }
   if (!fila.inquilino) { alert("Elige un inquilino."); return; }
   if (!fila.monto) { alert("Falta el monto."); return; }
-  const {error} = await sb.from("ing_alquiler").insert(fila);
-  if (error) alert("No se guardó: " + error.message);
-  else { $("i-monto").value = ""; $("i-nota").value = ""; refrescar(); }
+  const {data: nuevo, error} = await sb.from("ing_alquiler").insert(fila).select("id, fecha").single();
+  if (error) { alert("No se guardó: " + error.message); return; }
+  $("i-monto").value = ""; $("i-nota").value = "";
+  await refrescar();
+  await preguntarFoto("ingreso", nuevo);
 };
 
 window.editarIngreso = async (id) => {
@@ -1606,10 +1612,14 @@ window.editarIngreso = async (id) => {
 
 async function pintarEgresos(){
   const {desde, hasta} = rango();
-  const {data} = await sb.from("egr_alquiler").select("*")
-    .gte("fecha", desde).lte("fecha", hasta).order("fecha", {ascending:false});
-  const {data: porCat} = await sb.from("v_egresos_categoria").select("*").eq("mes", desde);
-  const {data: porDevolver} = await sb.from("v_por_devolver").select("*");
+  const [{data}, {data: porCat}, {data: porDevolver}, falta] = await Promise.all([
+    sb.from("egr_alquiler").select("*")
+      .gte("fecha", desde).lte("fecha", hasta).order("fecha", {ascending:false}),
+    sb.from("v_egresos_categoria").select("*").eq("mes", desde),
+    sb.from("v_por_devolver").select("*"),
+    cargarFaltaFoto(),
+    cargarComprobantes()          // para que el clip muestre lo que ya tiene foto
+  ]);
 
   const columnas = [
     {campo:"fecha", titulo:"Fecha", tipo:"fecha"},
@@ -1638,6 +1648,7 @@ async function pintarEgresos(){
         <button class="primario" onclick="guardarEgreso()">Guardar</button>
       </div>
     </div>
+    ${bandaFaltaFoto(falta, "egreso")}
     ${barraFiltros(columnas, vivos(todos))}
     ${porDevolver?.length ? tarjetaPlegable("devolver", "Por devolver",
       S(porDevolver.reduce((t,p) => t + Number(p.total), 0)) + " a " + porDevolver.length + " persona(s)",
@@ -1716,9 +1727,11 @@ window.guardarEgreso = async () => {
     descripcion: $("e-desc").value.trim() || null
   };
   if (!fila.monto) { alert("Falta el monto."); return; }
-  const {error} = await sb.from("egr_alquiler").insert(fila);
-  if (error) alert("No se guardó: " + error.message);
-  else { $("e-monto").value = ""; $("e-desc").value = ""; refrescar(); }
+  const {data: nuevo, error} = await sb.from("egr_alquiler").insert(fila).select("id, fecha").single();
+  if (error) { alert("No se guardó: " + error.message); return; }
+  $("e-monto").value = ""; $("e-desc").value = "";
+  await refrescar();
+  await preguntarFoto("egreso", nuevo);
 };
 
 window.editarEgreso = async (id) => {
@@ -4440,7 +4453,7 @@ document.addEventListener("click", async (e) => {
     ? hoy
     : new Date(Date.UTC(+mes.slice(0, 4), +mes.slice(5, 7), 0)).toISOString().slice(0, 10);
 
-  const {error} = await sb.from("egr_alquiler").insert({
+  const {data: nuevo, error} = await sb.from("egr_alquiler").insert({
     fecha,
     propiedad: $("s-prop").value || null,
     categoria_texto: srvConcepto(),
@@ -4448,11 +4461,12 @@ document.addEventListener("click", async (e) => {
     monto,
     responsable: $("s-resp").value || null,
     descripcion: $("s-desc").value.trim() || null
-  });
+  }).select("id, fecha").single();
   if (error) { alert("No se guardó: " + error.message); return; }
   $("s-monto").value = ""; $("s-desc").value = "";
   await cargarServicios();
   pintarServicios();
+  await preguntarFoto("egreso", nuevo);
 });
 
 // ---------- comprobantes · la foto del voucher ----------
@@ -4600,12 +4614,94 @@ async function fichaComprobantes(ambito, filaId){
     });
 }
 
+// ---------- desde el 01/12/2026: cada movimiento con su foto ----------
+//
+// Dos piezas, ninguna obliga:
+//
+//   1. al guardar un pago o un gasto sin foto, la página PREGUNTA
+//      si la adjuntas ahora. Si dices que no, se guarda igual.
+//   2. en Ingresos y en Egresos, un aviso naranja con cuántos
+//      movimientos desde el 01/12 no tienen foto, y "Ver cuáles".
+//
+// No es un recordatorio: no manda nada a Google Chat (Timi no lo
+// quiso). La lista vive en la base: v_falta_foto, de
+// foto-desde-diciembre.sql. La fecha de corte está también allá,
+// en corte_fotos(); si se mueve, hay que moverla en los dos sitios.
+const CORTE_FOTOS = "2026-12-01";
+const CORTE_FOTOS_TEXTO = "1 de diciembre";
+
+async function preguntarFoto(ambito, fila){
+  if (!fila || !fila.id) return;
+  if (String(fila.fecha || "") < CORTE_FOTOS) return;      // lo viejo no pide foto
+  if (compSinTabla) return;                                 // sin la tabla de comprobantes no hay dónde subirla
+  const que = ambito === "ingreso" ? "el pago" : "el gasto";
+  if (!confirm(`Se guardó ${que}.\n\n¿Adjuntas la foto del voucher ahora?\n\n`
+             + `Si dices que no, queda guardado igual y aparece en el aviso de «sin foto» `
+             + `hasta que se la pongas.`)) return;
+  return fichaComprobantes(ambito, fila.id);
+}
+
+// Lo que falta, de los dos lados. Una consulta chica: sin imágenes.
+async function cargarFaltaFoto(){
+  const {data, error} = await sb.from("v_falta_foto")
+    .select("ambito, id, fecha, propiedad, concepto, monto, quien")
+    .order("fecha", {ascending: false});
+  return error ? {error: error.message, filas: []} : {error: null, filas: data || []};
+}
+
+// El aviso de arriba. Si no falta nada, no dice nada.
+function bandaFaltaFoto(falta, ambito){
+  if (falta.error) {
+    // que no se esconda: si la vista no está, se dice qué correr
+    const noEsta = /v_falta_foto|schema cache|does not exist/i.test(falta.error);
+    return `<div class="banda"><span>${noEsta
+      ? "<b>Falta instalar el aviso de fotos.</b> Córrele <b>foto-desde-diciembre.sql</b> en Supabase."
+      : "<b>No se pudo revisar qué movimientos no tienen foto:</b> " + esc(falta.error)}</span></div>`;
+  }
+  const filas = falta.filas.filter(f => f.ambito === ambito);
+  if (!filas.length) return "";
+  const n = filas.length;
+  const que = ambito === "ingreso"
+    ? (n === 1 ? "pago" : "pagos") : (n === 1 ? "gasto" : "gastos");
+  const total = filas.reduce((t, f) => t + Number(f.monto || 0), 0);
+  return `<div class="banda"><span>
+      <b>${n} ${que} desde el ${CORTE_FOTOS_TEXTO} ${n === 1 ? "no tiene" : "no tienen"} foto</b>
+      (${S(total)}). ${n === 1 ? "Se guardó bien; solo le falta" : "Se guardaron bien; solo les falta"} el voucher.</span>
+    <button class="secundario" data-falta-foto="${ambito}">Ver cuáles</button></div>`;
+}
+
+async function fichaFaltaFoto(ambito){
+  const falta = await cargarFaltaFoto();
+  if (falta.error) { alert("No se pudo leer la lista: " + falta.error); return; }
+  const filas = falta.filas.filter(f => f.ambito === ambito);
+  const titulo = ambito === "ingreso" ? "Pagos sin foto" : "Gastos sin foto";
+  abrirFicha(`${titulo} · desde el ${CORTE_FOTOS_TEXTO}`, `
+    <p class="vacio" style="text-align:left;padding:0 0 12px">
+      Dale al clip de cada fila para adjuntar su foto. Las que ya la tienen
+      salen solas de esta lista.</p>
+    ${filas.length ? `<div class="tabla-scroll">${tabla(
+      // el clip va primero: en el celular la última columna queda
+      // fuera de la pantalla, y el clip es lo único que se usa aquí
+      ["", "Fecha", "Casa · " + (ambito === "ingreso" ? "quién" : "qué"), "Monto"],
+      filas.map(f => [
+        `<span class="acc">${clipComprobante(ambito, f.id)}</span>`,
+        F(f.fecha),
+        `${esc(f.propiedad || "sin casa")}<span class="liq-sub" style="white-space:normal">${esc(f.quien || f.concepto || "")}</span>`,
+        S(f.monto)]),
+      [3])}</div>`
+      : `<p class="vacio">Todo tiene su foto.</p>`}`,
+    async () => null);
+  $("ficha-guardar").textContent = "Listo";
+}
+
 document.addEventListener("click", async (e) => {
   const c = e.target.closest("[data-comp]");
   if (c) {
     const [ambito, id] = c.dataset.comp.split(":");
     return fichaComprobantes(ambito, Number(id));
   }
+  const ff = e.target.closest("[data-falta-foto]");
+  if (ff) return fichaFaltaFoto(ff.dataset.faltaFoto);
   const q = e.target.closest("[data-comp-quitar]");
   if (q) {
     if (!confirm("¿Quitar este comprobante? El movimiento no se toca.")) return;
@@ -6347,6 +6443,10 @@ const MANUAL = [
         El <b>Monto</b> es lo que llegó.</li>
       <li><b>Comisión</b>: un clic marca si ya se pagó a las socias. «No aplica» = ese ingreso no genera comisión.</li>
       <li>El clip guarda la foto del voucher.</li>
+      <li><b>Desde el 1 de diciembre, cada pago lleva su foto.</b> Al guardar un pago, la página pregunta
+        «¿Adjuntas la foto ahora?». Si dices que no, se guarda igual, y arriba sale un aviso naranja:
+        «X pagos no tienen foto». <b>Ver cuáles</b> los lista con su clip para ponérsela. Lo de antes
+        del 1 de diciembre no pide foto.</li>
       <li><b>Anulado</b> = no cuenta, pero no se borró. Nada se borra en este sistema.</li>
     </ul>`},
   {id:"habitacion", titulo:"Ingresos por habitación", temas:["habitacion"], html:`
@@ -6360,6 +6460,9 @@ const MANUAL = [
   {id:"egresos", titulo:"Egresos, Mobiliario y Deudas", temas:["egresos","mobiliario","deudas"], html:`
     <ul>
       <li><b>Egresos</b>: cada gasto con su casa y categoría. «Devolver» = alguien lo pagó de su bolsillo y se le debe.</li>
+      <li><b>Desde el 1 de diciembre, cada gasto lleva su foto</b> (la boleta o la constancia). Al guardar,
+        la página pregunta si la adjuntas ahora; si no, se guarda igual y sale en el aviso naranja
+        «X gastos no tienen foto» hasta que se la pongas con el clip.</li>
       <li><b>Mobiliario</b>: cada mueble o aparato tiene su ficha. Comprarlo no es gasto del mes: es capital.
         Si se cambia una refrigeradora, la vieja queda dada de baja y la nueva es otra ficha.</li>
       <li><b>Deudas</b>: lo que se debe y lo que ya se pagó.</li>
