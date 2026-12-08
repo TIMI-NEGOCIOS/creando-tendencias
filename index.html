@@ -732,6 +732,118 @@
   ::selection{background:var(--lila-velo);color:var(--morado-hondo)}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
   @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+  /* ================================================================
+     v54 · rediseño con la paleta PACLAIDE
+     Solo estilos. Ningún id ni función cambia.
+     Idea: una faja ciruela arriba (la marca), hojas blancas sobre
+     papel lila, pestañas en bandeja, cifras como libro de cuentas.
+     ================================================================ */
+  :root{--papel:#F7F2F8; --medida:1240px; --faja:#5A1A4E}
+
+  /* la faja de marca, de borde a borde */
+  header{position:relative;padding:16px 0;margin-bottom:4px;
+    background:var(--faja);box-shadow:0 0 0 100vmax var(--faja);clip-path:inset(0 -100vmax)}
+  header::after{content:"";position:absolute;left:-100vmax;right:-100vmax;bottom:0;height:3px;
+    background:linear-gradient(90deg,var(--magenta),var(--lila) 45%,var(--agua))}
+  .isotipo{width:42px;height:42px;padding:6px;background:#fff;border-radius:12px}
+  .marca{color:#fff;font-size:22px;letter-spacing:.16em}
+  .sello{color:rgba(255,255,255,.72)}
+  .hamburguesa{border-color:rgba(255,255,255,.35);color:#fff}
+
+  /* títulos de página */
+  h1{color:var(--morado-hondo);font-weight:500;letter-spacing:-.01em}
+  main.arriba{padding-top:34px}
+  .bajada{color:var(--gris)}
+  .atras{background:#fff}
+
+  /* acceso: una hoja sobre el papel */
+  .acceso{background:#fff;border:1px solid var(--linea);border-radius:24px;padding:40px 36px 30px;
+    max-width:440px;box-shadow:0 30px 60px -40px rgba(90,26,78,.45)}
+
+  /* divisiones: el emblema sobre un paño de color */
+  .division{padding:0 0 30px;gap:18px;border-color:var(--linea)}
+  .division .emblema{width:100%;height:190px;background:var(--lila-velo);
+    border-bottom:1px solid var(--linea);padding:30px 0}
+  .division.agua .emblema{background:linear-gradient(160deg,var(--agua-velo),var(--lila-velo))}
+  .division h2{font-size:32px}
+  .division > div:not(.emblema){padding:0 26px}
+  .division .entrar{padding:11px 34px}
+
+  /* módulos del panel */
+  .modulo{border-color:var(--linea);align-items:flex-start;text-align:left;padding:26px 24px}
+  .modulo .icono{border-radius:16px;background:var(--faja);color:#fff}
+  .modulo:hover .icono{background:var(--agua-velo);color:var(--agua-hondo)}
+  .modulo h3{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:500}
+
+  /* pestañas en bandeja */
+  .pestanas{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:6px;gap:4px;
+    width:fit-content;max-width:100%}
+  .pestana{border-color:transparent;padding:9px 18px;border-radius:13px;color:var(--gris)}
+  .pestana:hover{border-color:transparent;background:var(--lila-velo)}
+  .pestana.viva{background:var(--faja);border-color:var(--faja);box-shadow:0 6px 14px -8px rgba(90,26,78,.8)}
+  .oculta-pestana{border:1px dashed var(--linea)}
+
+  /* cifras del mes: una sola tira, como un libro de cuentas */
+  .cifras{gap:0;border:1px solid var(--linea);border-radius:20px;background:#fff;overflow:hidden}
+  .cifra{border:none;border-radius:0;border-left:1px solid var(--linea);padding:22px 24px 20px;background:transparent}
+  .cifra:first-child{border-left:none}
+  .cifra span{text-transform:lowercase;letter-spacing:.02em;font-size:13.5px;color:var(--gris)}
+  .cifra span::first-letter{text-transform:uppercase}
+  .cifra strong{font-size:38px;line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
+  .cifra.util{background:var(--faja)}
+  .cifra.util span{color:rgba(255,255,255,.78)}
+  .cifra.util strong{color:#fff}
+  @media (max-width:640px){
+    .cifra{border-left:none;border-top:1px solid var(--linea)}
+    .cifra:first-child{border-top:none}
+  }
+
+  /* tarjetas y tablas */
+  .tarjeta{border-radius:20px;padding:26px 26px 22px}
+  .tarjeta h4{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;margin-bottom:16px}
+  th{background:var(--lila-velo);color:var(--morado-hondo);letter-spacing:.03em;font-size:12.5px;
+    border-bottom:none;white-space:nowrap}
+  thead th:first-child{border-radius:10px 0 0 10px}
+  thead th:last-child{border-radius:0 10px 10px 0}
+  tbody tr{transition:background .15s}
+  tbody tr:hover > td{background:#FBF8FC}
+  td[data-col="Nombre"],td[data-col="Contrato"],td[data-col="DNI"],td[data-col="Método"]{white-space:nowrap}
+  .etiqueta{font-weight:500;letter-spacing:.03em}
+
+  /* exprés y avisos */
+  .express{background:#fff}
+  .alerta{border-left:4px solid var(--alerta)}
+
+  footer{color:var(--gris)}
+  @media (max-width:640px){.marca{font-size:16px;letter-spacing:.1em}.isotipo{width:36px;height:36px;padding:5px}}
+
+  /* ---------- Creando Hogares: el logo que aparece y se desvanece ----------
+     Al entrar a la división sale la casa con el nombre y se va sola en
+     1.4 s. No tapa clics (pointer-events:none). Con "reducir movimiento"
+     no aparece. */
+  .intro-hogares{position:fixed;inset:0;z-index:60;display:none;place-items:center;align-content:center;
+    gap:14px;background:var(--papel);pointer-events:none;text-align:center}
+  .intro-hogares.va{display:grid;animation:intro-se-va 1.4s ease-in forwards}
+  .intro-hogares svg{width:120px;height:90px}
+  .intro-hogares b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,6vw,56px);
+    letter-spacing:.2em;color:var(--morado-hondo);padding-left:.2em}
+  .intro-hogares span{font-size:12.5px;letter-spacing:.3em;color:var(--agua-hondo);padding-left:.3em}
+  .intro-hogares.va > *{animation:intro-sube 1.4s ease-out both}
+  @keyframes intro-se-va{0%,40%{opacity:1}100%{opacity:0;visibility:hidden}}
+  @keyframes intro-sube{0%{transform:translateY(8px);opacity:0}25%{transform:none;opacity:1}100%{transform:translateY(-6px)}}
+  @media (prefers-reduced-motion:reduce){.intro-hogares{display:none!important}}
+
+  /* ---------- Creando Hogares: la marca de agua que se desvanece ----------
+     En Alquileres y en Egresos, el nombre grande al fondo, abajo,
+     desvaneciéndose hacia arriba. Reemplaza el resplandor rosado. */
+  #pantalla-modulo.lila::before{background:none;content:"CREANDO\A HOGARES";white-space:pre;
+    width:auto;height:auto;right:-0.04em;bottom:-0.12em;text-align:right;
+    font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(70px,12vw,170px);
+    line-height:.92;letter-spacing:.06em;color:var(--lila);opacity:.22;
+    -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 92%);
+            mask-image:linear-gradient(to top,#000 10%,transparent 92%)}
+  @media print{#pantalla-modulo.lila::before{display:none}}
 </style>
 </head>
 <body>
@@ -884,6 +996,16 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
   </button>
 
+  <!-- v54 · el logo de Creando Hogares que aparece y se desvanece al entrar -->
+  <div class="intro-hogares" id="intro-hogares" aria-hidden="true">
+    <svg viewBox="0 0 200 150" fill="none" stroke="url(#deg)" stroke-width="5" stroke-linejoin="round">
+      <path d="M30 132V62l70-46 70 46v70z"/><path d="M30 132h140"/>
+      <rect x="78" y="82" width="44" height="50" rx="3"/>
+      <circle cx="100" cy="60" r="11" stroke="#4FBBD4"/><path d="M100 71v14" stroke="#4FBBD4"/>
+    </svg>
+    <b>CREANDO HOGARES</b>
+    <span>ADMINISTRA · ALQUILA · COBRA</span>
+  </div>
   <div class="velo" id="velo"><div class="ficha" id="ficha"></div></div>
   <!-- v52 · las fotos que están subiendo, abajo y sin estorbar -->
   <div class="cola" id="cola-subidas" role="status" aria-live="polite" aria-label="Fotos subiendo">
@@ -891,7 +1013,7 @@
 
   <footer>
     <span>Performancia en la Industria SAC · Lima, Perú</span>
-    <span><span id="version-app">v53 · colores PACLAIDE, se lee mejor</span> · <button id="estado-conexion" onclick="recargarTodo()"
+    <span><span id="version-app">v54 · rediseño PACLAIDE</span> · <button id="estado-conexion" onclick="recargarTodo()"
       title="Volver a pedir los datos a Supabase" style="color:inherit">Modo demostración</button></span>
   </footer>
 
@@ -6910,6 +7032,19 @@ $("manual-indice").addEventListener("click", e => {
   if (!session) return;
   const {data: perfil} = await sb.from("perfiles").select("nombre, rol, activo").eq("id", session.user.id).single();
   if (perfil?.activo) abrirDivisiones(perfil);
+})();
+</script>
+<script>
+// v54 · solo dispara la animación del logo; no toca nada más
+(() => {
+  const intro = document.getElementById("intro-hogares");
+  const btn = document.querySelector('[data-division="hogares"]');
+  if (!intro || !btn) return;
+  btn.addEventListener("click", () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    intro.classList.remove("va"); void intro.offsetWidth; intro.classList.add("va");
+  });
+  intro.addEventListener("animationend", e => { if (e.target === intro) intro.classList.remove("va"); });
 })();
 </script>
 </body>
