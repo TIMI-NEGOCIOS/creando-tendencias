@@ -16,9 +16,9 @@
   :root{
     --papel:#FDFCFD; --tinta:#2B2430;
     --morado:#8E2C7B; --morado-hondo:#6A1F5C; --magenta:#B4479B;
-    --lila:#C08BD0; --lila-velo:#F5EDF7; --agua:#4FBBD4; --agua-velo:#EAF7FA;
-    --linea:#E6DEEA; --gris:#6E6678; --gris-claro:#9B93A5;
-    --verde:#3E9A78; --alerta:#C4526F;
+    --lila:#C08BD0; --lila-velo:#F5EDF7; --agua:#4FBBD4; --agua-velo:#EAF7FA; --agua-hondo:#2F7180;
+    --linea:#E6DEEA; --gris:#665E70; --gris-claro:#7A7184;
+    --verde:#2E8566; --alerta:#B5456A;
     --medida:1120px; --curva:20px;
     /* el hueso del esqueleto, en tres pesos según la jerarquía */
     --hueso:#ECE3F0; --hueso-firme:#DFD1E6; --hueso-leve:#F3EDF6; --brillo:#FBF8FC;
@@ -66,7 +66,7 @@
   .emblema{width:132px;height:132px;display:grid;place-items:center}
   .emblema svg{width:100%;height:100%}
   .division h2{font-family:'Cormorant Garamond',serif;font-size:29px;font-weight:500;color:var(--morado-hondo)}
-  .division .lema{font-size:12.5px;letter-spacing:.16em;color:var(--agua);margin-top:4px}
+  .division .lema{font-size:12.5px;letter-spacing:.16em;color:var(--agua-hondo);margin-top:4px}
   .division p{font-size:14.5px;color:var(--gris);margin-top:10px;max-width:30ch}
   .entrar{margin-top:auto;font-size:13px;letter-spacing:.14em;color:#fff;background:var(--morado);
     border-radius:999px;padding:9px 26px;transition:background .3s}
@@ -93,7 +93,7 @@
     box-shadow:0 14px 30px -18px rgba(110,32,92,.4),0 0 0 1px var(--lila)}
   .icono{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
     background:var(--lila-velo);color:var(--morado);transition:background .3s,color .3s}
-  .modulo:hover .icono{background:var(--agua-velo);color:var(--agua)}
+  .modulo:hover .icono{background:var(--agua-velo);color:var(--agua-hondo)}
   .icono svg{width:28px;height:28px}
   .modulo h3{font-size:18.5px;font-weight:400;color:var(--morado-hondo)}
   .modulo p{font-size:13.5px;color:var(--gris);max-width:26ch}
@@ -260,6 +260,54 @@
     border-radius:13px;padding:13px 19px;font-size:13.5px;line-height:1.5;
     box-shadow:0 10px 30px rgba(43,36,48,.28);transition:opacity .5s,transform .5s}
   .aviso-suelto.yendose{opacity:0;transform:translateX(-50%) translateY(8px)}
+  /* v52 · la barra de subidas: fija abajo, 30 px, solo cuando hay
+     algo subiendo o algo que falló. Cada foto es un cuadrito; caben
+     10 a lo ancho, también en el celular. Más de 10 → se desliza.
+     El ancho de cada cuadrito sale de: pantalla − etiqueta − 30 px
+     (4+4 de borde, 4 de separación, 9 huecos de 2) ÷ 10.
+     En un celular de 390 px da 33 px; en uno de 360, 30. */
+  .cola{--etq:52px;position:fixed;left:0;right:0;bottom:0;z-index:85;display:none;
+    align-items:center;gap:4px;height:calc(30px + env(safe-area-inset-bottom));
+    padding:0 4px env(safe-area-inset-bottom);background:var(--tinta);color:#fff;
+    box-shadow:0 -4px 16px rgba(43,36,48,.22)}
+  .cola.viva{display:flex}
+  .cola-etq{flex:none;width:var(--etq);font-size:10.5px;letter-spacing:.03em;white-space:nowrap;
+    opacity:.85;text-align:center;line-height:1.05}
+  @media(max-width:640px){
+    .cola{--etq:30px}
+    .cola-etq{white-space:normal;font-size:9px}
+  }
+  .cola-chips{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;
+    flex-wrap:nowrap;scrollbar-width:none;height:26px;align-items:center}
+  .cola-chips::-webkit-scrollbar{display:none}
+  .cola-chip{flex:none;position:relative;height:24px;padding:0;margin:0;overflow:hidden;
+    width:max(28px,calc((100vw - var(--etq) - 30px) / 10));border-radius:6px;box-sizing:border-box;
+    border:1.5px solid rgba(255,255,255,.35);background:#4A4150 center/cover no-repeat;
+    color:#fff;font-size:9px;line-height:21px;text-align:center;white-space:nowrap;
+    text-overflow:ellipsis;cursor:default}
+  .cola-chip .cola-nom{display:block;padding:0 3px;overflow:hidden;text-overflow:ellipsis;
+    text-shadow:0 0 3px #000}
+  .cola-chip[style*="background-image"] .cola-nom{visibility:hidden}
+  .cola-chip .cola-barra{position:absolute;left:0;bottom:0;height:3px;width:0;
+    background:#C9B8F0;transition:width .2s}
+  .cola-chip.espera{opacity:.55}
+  .cola-chip.listo{border-color:var(--verde)}
+  .cola-chip.listo .cola-barra{width:100%!important;background:var(--verde)}
+  .cola-chip.error{border-color:var(--alerta);cursor:pointer}
+  .cola-chip.error::after{content:"!";position:absolute;inset:0;background:rgba(196,82,111,.55);
+    font-size:13px;font-weight:600;line-height:21px}
+  .cola-x{position:absolute;top:0;right:0;width:14px;height:14px;padding:0;border:0;
+    border-radius:0 0 0 6px;background:var(--alerta);color:#fff;font-size:10px;line-height:14px;
+    z-index:1;cursor:pointer}
+  /* mientras la barra está, nada importante queda debajo de ella */
+  body.con-cola{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+  body.con-cola .velo{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+  body.con-cola .flotante{bottom:calc(56px + env(safe-area-inset-bottom))}
+  body.con-cola .manual-btn{bottom:calc(40px + env(safe-area-inset-bottom))}
+  body.con-cola .aviso-suelto{bottom:calc(56px + env(safe-area-inset-bottom))}
+  /* la fila sobre la que estás soltando una foto */
+  .clip.soltar, .comp-soltar{outline:2px dashed var(--morado-hondo);outline-offset:2px;
+    background:var(--lila-velo)}
   /* quien ya no vive ahi, y la habitacion que cambio de manos */
   .sello-fue,.sello-relevo{display:inline-block;font-size:10.5px;letter-spacing:.04em;
     text-transform:uppercase;padding:2px 7px;border-radius:7px;margin-left:6px;
@@ -672,6 +720,18 @@
   .cuadre-airbnb{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;font-size:14px;color:var(--gris);
     font-variant-numeric:tabular-nums}
   .cuadre-airbnb b{color:var(--tinta);font-weight:500}
+
+  /* ---------- v53 · se lee mejor (colores PACLAIDE) ----------
+     Misma paleta de la portada. Lo que cambia es la lectura:
+     grises y celeste más oscuros para pasar contraste, texto de
+     tablas y formularios en peso normal, foco visible con teclado,
+     y al imprimir se conservan los colores de botones y pestañas. */
+  td,input,select,textarea,label,.cifra span,th{font-weight:400}
+  :where(button,a,[tabindex],summary):focus-visible{outline:2px solid var(--morado);outline-offset:2px;border-radius:6px}
+  .division:focus-visible,.modulo:focus-visible{outline:2px solid var(--morado);outline-offset:3px}
+  ::selection{background:var(--lila-velo);color:var(--morado-hondo)}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+  @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -825,10 +885,13 @@
   </button>
 
   <div class="velo" id="velo"><div class="ficha" id="ficha"></div></div>
+  <!-- v52 · las fotos que están subiendo, abajo y sin estorbar -->
+  <div class="cola" id="cola-subidas" role="status" aria-live="polite" aria-label="Fotos subiendo">
+    <span class="cola-etq">En curso</span><div class="cola-chips" id="cola-chips"></div></div>
 
   <footer>
     <span>Performancia en la Industria SAC · Lima, Perú</span>
-    <span><span id="version-app">v51 · cada movimiento con su foto</span> · <button id="estado-conexion" onclick="recargarTodo()"
+    <span><span id="version-app">v53 · colores PACLAIDE, se lee mejor</span> · <button id="estado-conexion" onclick="recargarTodo()"
       title="Volver a pedir los datos a Supabase" style="color:inherit">Modo demostración</button></span>
   </footer>
 
@@ -4538,26 +4601,310 @@ async function compComprimir(file){
   return {blob, tipo, ancho: w, alto: h, orig: file.size};
 }
 
-async function compSubir(ambito, filaId, file){
-  const r = await compComprimir(file);
-  const ext = r.tipo === "image/webp" ? "webp"
-            : r.tipo === "application/pdf" ? "pdf"
-            : (file.name.split(".").pop() || "jpg").toLowerCase();
-  const ruta = `${ambito}/${filaId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+// Sube el archivo al bucket con XMLHttpRequest en vez de
+// sb.storage.upload, por una sola razón: XHR dice cuánto lleva
+// (upload.onprogress) y supabase-js no. Es la misma llamada que
+// hace supabase-js por dentro: POST /storage/v1/object/<bucket>/<ruta>.
+async function compPostStorage(ruta, blob, tipo, alAvanzar){
+  if (soloConsulta()) throw new Error(MSG_CONSULTA);
+  const {data} = await sb.auth.getSession();
+  const token = data?.session?.access_token;
+  if (!token) throw new Error("La sesión se cerró. Vuelve a entrar y toca la foto para reintentar.");
+  return new Promise((bien, mal) => {
+    const x = new XMLHttpRequest();
+    x.open("POST", `${SUPABASE_URL}/storage/v1/object/comprobantes/${encodeURI(ruta)}`);
+    x.setRequestHeader("Authorization", "Bearer " + token);
+    x.setRequestHeader("apikey", SUPABASE_ANON);
+    x.setRequestHeader("Content-Type", tipo || "application/octet-stream");
+    x.setRequestHeader("x-upsert", "false");
+    x.setRequestHeader("cache-control", "max-age=3600");
+    x.timeout = 180000;                            // 3 minutos: datos móviles lentos
+    x.upload.onprogress = e => { if (e.lengthComputable) alAvanzar(e.loaded / e.total); };
+    x.onload = () => {
+      if (x.status >= 200 && x.status < 300) return bien();
+      let msg = "el servidor respondió " + x.status;
+      try { const j = JSON.parse(x.responseText); msg = j.message || j.error || msg; } catch {}
+      mal(new Error(msg));
+    };
+    x.onerror   = () => mal(new Error("Sin conexión: la foto no llegó."));
+    x.ontimeout = () => mal(new Error("Tardó demasiado: la conexión está muy lenta."));
+    x.send(blob);
+  });
+}
 
-  const {error: eu} = await sb.storage.from("comprobantes")
-    .upload(ruta, r.blob, {contentType: r.tipo, upsert: false});
-  if (eu) throw new Error(eu.message);
-
+// Una subida completa, en tres pasos. Cada paso deja su marca en
+// la tarea, así un reintento no repite lo que ya salió bien:
+//   1. convertir a webp            (t.r)
+//   2. subir el archivo al bucket  (t.subido)
+//   3. anotar la fila en comprobantes → esto es lo que hace que el
+//      clip de la fila cuente la foto. Si este paso falla, el archivo
+//      ya está arriba con su ruta: el reintento solo vuelve a anotar.
+async function compSubir(t, alAvanzar = () => {}){
+  if (!t.r) t.r = await compComprimir(t.file);
+  const r = t.r;
+  if (!t.ruta) {
+    const ext = r.tipo === "image/webp" ? "webp"
+              : r.tipo === "application/pdf" ? "pdf"
+              : (t.file.name.split(".").pop() || "jpg").toLowerCase();
+    t.ruta = `${t.ambito}/${t.filaId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  }
+  if (!t.subido) {
+    await compPostStorage(t.ruta, r.blob, r.tipo, alAvanzar);
+    t.subido = true;
+  }
   const {data: ses} = await sb.auth.getUser();
   const {error: ei} = await sb.from("comprobantes").insert({
-    ambito, fila_id: filaId, ruta, nombre: file.name, tipo: r.tipo,
+    ambito: t.ambito, fila_id: t.filaId, ruta: t.ruta, nombre: t.file.name, tipo: r.tipo,
     bytes: r.blob.size, bytes_orig: r.orig, ancho: r.ancho, alto: r.alto,
     subido_por: ses?.user?.id || null
   });
-  if (ei) throw new Error(ei.message);
+  if (ei) throw new Error("La foto subió, pero no se pudo anotar: " + ei.message);
   return r;
 }
+
+// ---------- v52 · la cola de subidas ----------
+//
+// Las fotos ya no se suben con la página congelada. Se meten en
+// una cola y suben solas, de 3 en 3 (para no ahogar los datos del
+// celular), mientras sigues trabajando. Abajo aparece una barra
+// «En curso» con un cuadrito por foto:
+//
+//   · gris con rayita  → subiendo (la rayita es cuánto lleva)
+//   · verde            → listo; se va solo a los 2 segundos
+//   · rojo con «!»     → falló; se QUEDA hasta que lo toques
+//                        (reintenta) o lo cierres con la x
+//
+// La foto siempre se cuelga de un movimiento que YA está guardado
+// (el clip de su fila), así que no hay formulario esperando: cuando
+// la subida termina, ella misma anota la fila en «comprobantes» y
+// el clip se actualiza en el sitio. Si cierras la pestaña con algo
+// subiendo, el navegador pregunta antes.
+const COLA_MAX = 3;
+const colaTareas = [];
+let colaSeq = 0;
+let colaPendiente = false;            // hubo algo terminado desde la última vez que se vació
+
+const colaActivas = () => colaTareas.filter(t => t.estado === "subiendo").length;
+const colaVivas   = () => colaTareas.some(t => t.estado === "espera" || t.estado === "subiendo");
+
+function colaAvisoCerrar(e){ e.preventDefault(); e.returnValue = ""; return ""; }
+let colaAvisando = false;
+
+function encolarComprobantes(ambito, filaId, files){
+  files = [...(files || [])].filter(f => f && (/^image\//.test(f.type) || f.type === "application/pdf"));
+  if (!files.length) {
+    avisoSuelto("Eso no es una foto ni un PDF: no se subió nada.");
+    return 0;
+  }
+  if (soloConsulta()) { alert(MSG_CONSULTA); return 0; }
+  if (compSinTabla) {
+    alert("Falta instalar los comprobantes en la base: córrele comprobantes.sql en Supabase.");
+    return 0;
+  }
+  for (const file of files) {
+    colaTareas.push({id: ++colaSeq, ambito, filaId: Number(filaId), file,
+      estado: "espera", prog: 0, error: null, r: null, ruta: null, subido: false,
+      vista: /^image\//.test(file.type) ? URL.createObjectURL(file) : null});
+  }
+  colaPintar();
+  colaBombear();
+  return files.length;
+}
+
+function colaBombear(){
+  while (colaActivas() < COLA_MAX) {
+    const t = colaTareas.find(x => x.estado === "espera");
+    if (!t) break;
+    colaCorrer(t);                       // sin await: corre por su lado
+  }
+  colaPintar();
+}
+
+async function colaCorrer(t){
+  t.estado = "subiendo"; t.prog = 0; t.error = null;
+  colaPintar();
+  try {
+    await compSubir(t, p => { t.prog = p; colaPintarChip(t); });
+    t.estado = "listo"; t.prog = 1;
+    colaPendiente = true;
+    compConteo[compClave(t.ambito, t.filaId)] = compCuantos(t.ambito, t.filaId) + 1;
+    colaClipAlDia(t.ambito, t.filaId);
+    setTimeout(() => colaQuitar(t), 2000);
+  } catch (e) {
+    console.error("Subida de comprobante:", e);
+    t.estado = "error";
+    t.error = (e && (e.message || String(e))) || "error desconocido";
+  }
+  colaBombear();
+  if (!colaVivas()) colaTodoTermino();
+}
+
+// el clip de esa fila (puede estar en la tabla y en «sin foto»)
+function colaClipAlDia(ambito, filaId){
+  document.querySelectorAll(`[data-comp="${ambito}:${filaId}"]`).forEach(b => {
+    const tmp = document.createElement("span");
+    tmp.innerHTML = clipComprobante(ambito, filaId);
+    if (tmp.firstElementChild) b.replaceWith(tmp.firstElementChild);
+  });
+  // si la ventana de comprobantes de esa misma fila está abierta,
+  // que la foto nueva aparezca ahí sin tener que cerrarla
+  if (document.querySelector(`#comp-lista[data-fila="${ambito}:${filaId}"]`))
+    compPintarLista(ambito, filaId);
+}
+
+// Cuando ya no sube nada: se pone al día el conteo de verdad y,
+// si no estás en medio de algo, la pestaña (para que el aviso
+// naranja de «sin foto» baje). Si hay una ventana abierta o estás
+// escribiendo, no se toca nada: se pondrá al día la próxima vez.
+async function colaTodoTermino(){
+  if (!colaPendiente) return;
+  colaPendiente = false;
+  try { await cargarComprobantes(); } catch {}
+  const escribiendo = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)
+                   || document.activeElement?.isContentEditable;
+  if ($("velo").classList.contains("abierto") || escribiendo) return;
+  if (!document.querySelector("[data-falta-foto]")) return;
+  try { (pestAlqVivo() ? refrescarAlq : refrescar)(); } catch (e) { console.error(e); }
+}
+
+function colaQuitar(t){
+  const i = colaTareas.indexOf(t);
+  if (i < 0) return;
+  colaTareas.splice(i, 1);
+  if (t.vista) URL.revokeObjectURL(t.vista);
+  colaPintar();
+}
+
+function colaReintentar(t){
+  if (t.estado !== "error") return;
+  t.estado = "espera"; t.error = null;
+  colaBombear();
+}
+
+function colaTitulo(t){
+  const n = t.file.name || "foto";
+  return t.estado === "espera"   ? `${n} · en espera`
+       : t.estado === "subiendo" ? `${n} · subiendo ${Math.round(t.prog * 100)}%`
+       : t.estado === "listo"    ? `${n} · listo`
+       : `${n} · no subió: ${t.error} · toca para reintentar`;
+}
+
+function colaPintarChip(t){
+  const el = document.querySelector(`.cola-chip[data-cola="${t.id}"]`);
+  if (!el) return;
+  el.className = "cola-chip " + t.estado;
+  el.title = colaTitulo(t);
+  el.setAttribute("aria-label", colaTitulo(t));
+  const b = el.querySelector(".cola-barra");
+  if (b) b.style.width = Math.round(t.prog * 100) + "%";
+}
+
+function colaPintar(){
+  const caja = $("cola-subidas"), chips = $("cola-chips");
+  if (!caja) return;
+  const hay = colaTareas.length > 0;
+  caja.classList.toggle("viva", hay);
+  document.body.classList.toggle("con-cola", hay);
+
+  // el aviso de «¿salir?» solo mientras algo está subiendo
+  const vivas = colaVivas();
+  if (vivas && !colaAvisando)  { window.addEventListener("beforeunload", colaAvisoCerrar); colaAvisando = true; }
+  if (!vivas && colaAvisando)  { window.removeEventListener("beforeunload", colaAvisoCerrar); colaAvisando = false; }
+
+  // se rehace solo lo que cambió, para no reiniciar el scroll
+  const ids = new Set(colaTareas.map(t => String(t.id)));
+  chips.querySelectorAll(".cola-chip").forEach(el => { if (!ids.has(el.dataset.cola)) el.remove(); });
+  for (const t of colaTareas) {
+    let el = chips.querySelector(`.cola-chip[data-cola="${t.id}"]`);
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "cola-chip " + t.estado;   // la clase va YA: así se lo encuentra después
+      el.dataset.cola = t.id;
+      el.setAttribute("role", "button");
+      el.tabIndex = 0;
+      if (t.vista) el.style.backgroundImage = `url("${t.vista}")`;
+      el.innerHTML = `<span class="cola-nom">${esc(t.file.name || "foto")}</span>
+        <span class="cola-barra"></span>`;
+      chips.appendChild(el);
+    }
+    // la x solo en los que fallaron
+    const x = el.querySelector(".cola-x");
+    if (t.estado === "error" && !x) {
+      const bx = document.createElement("button");
+      bx.className = "cola-x"; bx.type = "button"; bx.textContent = "×";
+      bx.title = "Cerrar sin subir"; bx.setAttribute("aria-label", "Cerrar " + (t.file.name || "foto") + " sin subir");
+      el.appendChild(bx);
+    } else if (t.estado !== "error" && x) x.remove();
+    colaPintarChip(t);
+  }
+}
+
+// tocar un rojo = reintentar · la x = olvidarlo
+$("cola-chips").addEventListener("click", e => {
+  const chip = e.target.closest(".cola-chip");
+  if (!chip) return;
+  const t = colaTareas.find(x => String(x.id) === chip.dataset.cola);
+  if (!t) return;
+  if (e.target.closest(".cola-x")) return colaQuitar(t);
+  colaReintentar(t);
+});
+$("cola-chips").addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const chip = e.target.closest(".cola-chip");
+  if (!chip) return;
+  e.preventDefault();
+  const t = colaTareas.find(x => String(x.id) === chip.dataset.cola);
+  if (t) colaReintentar(t);
+});
+
+// ---------- arrastrar y soltar ----------
+//
+// Dónde se puede soltar una foto:
+//   · sobre el clip de cualquier fila  → se cuelga de esa fila
+//   · sobre la ventana de comprobantes → se cuelga de esa fila
+// En cualquier otro sitio la página la ignora y lo dice. Sin esto,
+// el navegador abriría la imagen ENCIMA de la página y se perdería
+// todo lo que estaba subiendo.
+const llevaArchivos = e => [...(e.dataTransfer?.types || [])].includes("Files");
+
+function destinoSoltar(el){
+  const clip = el?.closest?.("[data-comp]");
+  if (clip) return {el: clip, clase: "soltar", fila: clip.dataset.comp};
+  const lista = $("velo")?.classList.contains("abierto") && document.querySelector("#comp-lista[data-fila]");
+  if (lista && el?.closest?.("#ficha")) return {el: $("ficha"), clase: "comp-soltar", fila: lista.dataset.fila};
+  return null;
+}
+let soltarMarcado = null;
+function marcarSoltar(d){
+  if (soltarMarcado && (!d || soltarMarcado.el !== d.el)) soltarMarcado.el.classList.remove(soltarMarcado.clase);
+  soltarMarcado = d;
+  if (d) d.el.classList.add(d.clase);
+}
+
+document.addEventListener("dragover", e => {
+  if (!llevaArchivos(e)) return;
+  if (e.target.closest?.("input[type=file]")) return;     // el selector de archivos hace lo suyo
+  e.preventDefault();
+  const d = soloConsulta() ? null : destinoSoltar(e.target);
+  e.dataTransfer.dropEffect = d ? "copy" : "none";
+  marcarSoltar(d);
+});
+document.addEventListener("dragleave", e => {
+  if (!e.relatedTarget) marcarSoltar(null);                // salió de la ventana
+});
+document.addEventListener("drop", e => {
+  if (!llevaArchivos(e)) return;
+  if (e.target.closest?.("input[type=file]")) return;
+  e.preventDefault();
+  const d = destinoSoltar(e.target);
+  marcarSoltar(null);
+  if (!d) {
+    avisoSuelto("Suelta la foto sobre el clip de la fila a la que pertenece.");
+    return;
+  }
+  const [ambito, id] = d.fila.split(":");
+  encolarComprobantes(ambito, Number(id), e.dataTransfer.files);
+});
 
 // Los enlaces firmados duran una hora. No se guardan en ningún
 // lado: se piden cuando abres la ventana y se vencen solos.
@@ -4569,15 +4916,16 @@ async function compEnlaces(lista){
   return lista.map(c => ({...c, url: mapa[c.ruta] || null}));
 }
 
-async function fichaComprobantes(ambito, filaId){
+// Lo que ya tiene esa fila, en fotos. Va aparte de la ventana para
+// que, cuando termina una subida de la cola, se pueda repintar solo
+// esto sin tocar el resto de la ventana.
+async function compListaHtml(ambito, filaId){
   const {data} = await sb.from("comprobantes").select("*")
     .eq("ambito", ambito).eq("fila_id", filaId).eq("anulado", false)
     .order("creado_en");
   const fotos = await compEnlaces(data || []);
   const ahorro = fotos.reduce((t, f) => t + Math.max(0, (f.bytes_orig || 0) - (f.bytes || 0)), 0);
-
-  abrirFicha(`Comprobantes de este ${ambito}`, `
-    <div id="comp-lista">${fotos.length ? `
+  return fotos.length ? `
       <div class="comp-rejilla">${fotos.map(f => `
         <figure class="comp-foto">
           ${f.tipo === "application/pdf"
@@ -4591,27 +4939,46 @@ async function fichaComprobantes(ambito, filaId){
         </figure>`).join("")}</div>
       ${ahorro > 0 ? `<p class="vacio" style="text-align:left;padding:10px 0 0">
         Se ahorraron ${Math.round(ahorro/1024)} KB al convertirlos a webp.</p>` : ""}`
-      : `<p class="vacio">Todavía no hay ningún comprobante aquí.</p>`}</div>
+      : `<p class="vacio">Todavía no hay ningún comprobante aquí.</p>`;
+}
 
-    <label style="margin-top:14px;display:block">Añadir una foto o un PDF</label>
+async function compPintarLista(ambito, filaId){
+  const caja = document.querySelector(`#comp-lista[data-fila="${ambito}:${filaId}"]`);
+  if (!caja) return;
+  try { caja.innerHTML = await compListaHtml(ambito, filaId); }
+  catch (e) { console.error("Lista de comprobantes:", e); }
+}
+
+async function fichaComprobantes(ambito, filaId){
+  const lista = await compListaHtml(ambito, filaId);
+
+  abrirFicha(`Comprobantes de este ${ambito}`, `
+    <div id="comp-lista" data-fila="${ambito}:${filaId}">${lista}</div>
+
+    <label style="margin-top:14px;display:block" for="comp-archivo">Añadir una foto o un PDF</label>
     <input type="file" id="comp-archivo" accept="image/*,application/pdf" multiple>
     <p class="vacio" style="text-align:left;padding:8px 0 0" id="comp-estado">
-      Se convierte a webp y se achica a 1600 px antes de subir. Un voucher
-      suele quedar en 30 KB.</p>`,
+      También puedes arrastrar la foto hasta esta ventana o hasta el clip
+      de la fila. Sube sola en la barra de abajo: puedes cerrar esto y
+      seguir trabajando. Se convierte a webp antes de subir (un voucher
+      suele quedar en 30 KB).</p>`,
     async () => {
-      const files = [...($("comp-archivo").files || [])];
-      if (!files.length) return null;              // guardar sin elegir nada: no pasa nada
-      let hechos = 0, antes = 0, despues = 0;
-      for (const f of files) {
-        $("comp-estado").textContent = `Subiendo ${hechos + 1} de ${files.length}…`;
-        const r = await compSubir(ambito, filaId, f);
-        antes += r.orig; despues += r.blob.size; hechos++;
-      }
-      avisoSuelto(`${hechos} ${hechos === 1 ? "comprobante subido" : "comprobantes subidos"}`
-        + (antes > despues ? ` · ${Math.round(antes/1024)} KB → ${Math.round(despues/1024)} KB` : ""));
-      await cargarComprobantes();
+      // por si quedó algo elegido que no alcanzó a entrar a la cola
+      const el = $("comp-archivo");
+      if (el && el.files && el.files.length) encolarComprobantes(ambito, filaId, el.files);
       return null;
     });
+  $("ficha-guardar").textContent = "Listo";
+
+  // Elegir con el botón (o con la cámara, en el celular) = a la cola
+  // al instante. No hay que apretar nada más ni esperar.
+  $("comp-archivo").addEventListener("change", ev => {
+    const n = encolarComprobantes(ambito, filaId, ev.target.files);
+    ev.target.value = "";
+    if (n) $("comp-estado").textContent =
+      `${n === 1 ? "La foto está subiendo" : n + " fotos están subiendo"} en la barra de abajo. `
+      + "Puedes cerrar esta ventana y seguir trabajando; aparecen aquí cuando terminan.";
+  });
 }
 
 // ---------- desde el 01/12/2026: cada movimiento con su foto ----------
@@ -6442,7 +6809,11 @@ const MANUAL = [
       <li>Las filas de Airbnb muestran el volante y, debajo, cuánto pagó el huésped y cuánto descontó Airbnb.
         El <b>Monto</b> es lo que llegó.</li>
       <li><b>Comisión</b>: un clic marca si ya se pagó a las socias. «No aplica» = ese ingreso no genera comisión.</li>
-      <li>El clip guarda la foto del voucher.</li>
+      <li>El clip guarda la foto del voucher. En la computadora también puedes <b>arrastrar la foto y soltarla
+        sobre el clip</b> de la fila.</li>
+      <li><b>Las fotos suben solas.</b> Abajo aparece una barra «En curso» con un cuadrito por foto: puedes seguir
+        trabajando mientras suben. Verde = lista. <b>Rojo = no subió</b>: tócalo para reintentar, o la x para
+        cerrarlo. No cierres la pestaña mientras la barra esté subiendo algo (la página te avisa).</li>
       <li><b>Desde el 1 de diciembre, cada pago lleva su foto.</b> Al guardar un pago, la página pregunta
         «¿Adjuntas la foto ahora?». Si dices que no, se guarda igual, y arriba sale un aviso naranja:
         «X pagos no tienen foto». <b>Ver cuáles</b> los lista con su clip para ponérsela. Lo de antes
@@ -6462,7 +6833,8 @@ const MANUAL = [
       <li><b>Egresos</b>: cada gasto con su casa y categoría. «Devolver» = alguien lo pagó de su bolsillo y se le debe.</li>
       <li><b>Desde el 1 de diciembre, cada gasto lleva su foto</b> (la boleta o la constancia). Al guardar,
         la página pregunta si la adjuntas ahora; si no, se guarda igual y sale en el aviso naranja
-        «X gastos no tienen foto» hasta que se la pongas con el clip.</li>
+        «X gastos no tienen foto» hasta que se la pongas con el clip (o arrastrándola encima del clip).
+        La foto sube sola en la barra «En curso» de abajo; si sale en rojo, tócala para reintentar.</li>
       <li><b>Mobiliario</b>: cada mueble o aparato tiene su ficha. Comprarlo no es gasto del mes: es capital.
         Si se cambia una refrigeradora, la vieja queda dada de baja y la nueva es otra ficha.</li>
       <li><b>Deudas</b>: lo que se debe y lo que ya se pagó.</li>
