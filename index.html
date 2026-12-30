@@ -7311,7 +7311,7 @@ async function fichaDeudaArranque(id){
 // ===============================================================
 // LIMPIEZA POR CASA · v56
 // Todo vive aquí dentro: no comparte nombres con el resto de la
-// página. En la base son las tablas limp_* (limpieza.sql).
+// página. En la base son las tablas limp_* (limpieza-casas.sql).
 //
 // Una semana se identifica por su número corrido (n): la 1 es la
 // del lunes 7 de diciembre de 2026. En la base va la fecha de ese
@@ -7774,7 +7774,7 @@ const PLANTILLA=`<div class="cab"><div class="marcoz"><div class="pest" role="ta
 `;
 async function abrir(caja){
  try{await traer()}catch(e){
-  if(/limp_/.test(e.message||'')||['42P01','PGRST205'].includes(e.code)){caja.innerHTML='<div class="caja"><div class="cabecera-tarjeta"><h4>Falta un paso en la base</h4></div><p class="vacio" style="text-align:left">Corre <b>limpieza.sql</b> en Supabase y vuelve a tocar esta pestaña.</p></div>'.replace(/caja"/g,'tarjeta"');return}
+  if(/limp_/.test(e.message||'')||['42P01','PGRST205'].includes(e.code)){caja.innerHTML='<div class="caja"><div class="cabecera-tarjeta"><h4>Falta un paso en la base</h4></div><p class="vacio" style="text-align:left">Corre <b>limpieza-casas.sql</b> en Supabase y vuelve a tocar esta pestaña.</p></div>'.replace(/caja"/g,'tarjeta"');return}
   throw e;
  }
  raiz=document.createElement('div');raiz.className='lz';raiz.innerHTML=PLANTILLA;caja.innerHTML='';caja.appendChild(raiz);
