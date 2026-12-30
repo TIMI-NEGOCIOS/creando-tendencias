@@ -1083,6 +1083,37 @@
 .lz .hojas{display:grid;gap:10px;margin-top:12px}.lz .hojas>div{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:1px solid var(--linea);padding-top:10px}.lz .hojas img{width:92px;height:66px;object-fit:cover;border-radius:10px;border:1px solid var(--linea);display:block}
 .lz img[data-ruta]:not([src]){background:var(--velo)}.lz .rev{border-top:1px solid var(--linea);padding:12px 0}
 .lz.ocupado{cursor:progress}.lz.ocupado button{pointer-events:none}
+  /* v57 · materiales */
+.lz .mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 32px}
+.lz .mt,.lz .tm{font-size:15px;table-layout:fixed}.lz .mt th,.lz .mt td,.lz .tm th,.lz .tm td{padding:3px 4px;text-align:center;text-transform:none}
+.lz .mt th:first-child,.lz .mt td:first-child,.lz .tm th:first-child,.lz .tm td:first-child{text-align:left;padding-left:0}
+.lz .mt th:not(:first-child){width:54px;font-size:13px}.lz .mt td{padding:0;height:38px}
+.lz .mt button{width:100%;min-height:38px;display:grid;place-items:center}.lz .mt i{width:22px;height:22px;border-radius:50%;border:1.5px solid #BDB1C4;background:#fff}
+.lz .mt [aria-pressed=true] i{border:0}.lz .mt [data-e=hay][aria-pressed=true] i{background:var(--verde)}.lz .mt [data-e=poco][aria-pressed=true] i{background:#D99A1C}.lz .mt [data-e=falta][aria-pressed=true] i{background:var(--alerta)}
+.lz .mbar{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.lz .sub{display:flex;background:var(--velo);border-radius:12px;padding:3px}.lz .sub button{min-height:38px;padding:4px 14px;border-radius:10px;color:var(--gris)}.lz .sub [aria-pressed=true]{background:#fff;color:var(--faja);font-weight:500;box-shadow:0 1px 4px #5a1a4e30}
+.lz .lzacc{display:flex;gap:6px}.lz .lzacc button{min-height:40px;padding:4px 15px;font-size:15px}
+.lz .tm td{height:36px}.lz .tm th{font-size:13px;line-height:1.25;color:var(--tinta);vertical-align:bottom}.lz .tm th[style]{border-bottom:3px solid var(--c)}.lz .tm th:first-child{width:21%}
+.lz .tm small{display:block;font-size:12px;line-height:1.25;color:var(--gris)}.lz .tm .cor{display:none}
+.lz .pi{display:inline-block;border-radius:8px;padding:2px 9px;font-size:14px;line-height:1.4}.lz .pi.hay{color:var(--verde)}.lz .pi.poco{background:#FBF1DC;color:#744B00}.lz .pi.falta{background:#FBE9EF;color:#8E2B4D;font-weight:500}.lz .pi.nd{color:#8A8194}
+.lz .tm tfoot td{border-bottom:0;font-size:13px;color:var(--gris)}.lz .tm tfoot button{min-height:36px;padding:2px 6px;font-size:14px;color:var(--morado);text-decoration:underline;text-underline-offset:3px}
+.lz .tm.ed{max-width:520px}.lz .tm.ed th:first-child{width:auto}.lz .tm.ed th:nth-child(2){width:34%}.lz .tm.ed th:nth-child(3){width:48px}.lz .tm.ed th:nth-child(4){width:64px}.lz .tm input[type=checkbox]{width:22px;height:22px;accent-color:var(--morado)}
+.lz .tm .sep td{height:30px;padding-top:10px;font-size:13px;font-weight:500;color:var(--hondo);text-align:left}
+.lz .tm.kx{table-layout:auto}.lz .tm.kx th:first-child{width:auto}.lz .tm.kx td:nth-child(-n+3),.lz .tm.kx th:nth-child(-n+3){text-align:left}.lz .tm.kx .quita{min-height:36px;padding:0 2px;font-size:13px}.lz .tm.kx td:nth-child(3) b{font-weight:400;white-space:nowrap}
+.lz .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.lz .cant{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px;margin-top:10px}
+.lz .cant>div{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--linea);padding:3px 0}
+.lz .cant span{flex:1}.lz .cant small{font-size:13px;color:var(--gris);margin-left:7px}.lz .cant input[type=number]{width:72px;min-height:38px;padding:4px 9px;flex:none}
+.lz input.min{width:100%!important;max-width:78px;min-height:34px!important;padding:2px 8px!important}
+.lz tr.vieja{opacity:.55}.lz tr.vieja .lznum{text-decoration:line-through}.lz .lznum{font-variant-numeric:tabular-nums;font-weight:500;text-align:left}
+.lz td .ok{color:var(--verde)}.lz td .mal{color:var(--alerta)}.lz td .med{color:#744B00}
+.lz .casilla .chico.mal{color:var(--alerta)}
+.lz .vis.antes{color:var(--gris);font-size:14px}
+.lz .pest button{flex-shrink:0}
+@media(max-width:900px){.lz .pest{overflow-x:auto;scrollbar-width:none}.lz .pest::-webkit-scrollbar{display:none}.lz .pest button{padding:6px 11px}}
+@media(max-width:600px){.lz .pest button{font-size:13.5px;flex:1 0 auto;padding:6px 4px}}
+@media(max-width:600px){.lz #lz-v-mat .caja{padding:14px 12px}.lz .tm .lar{display:none}.lz .tm .cor{display:inline}.lz .tm th,.lz .tm td{padding:2px 1px}.lz .tm{font-size:14px}.lz .tm th:first-child{width:29%}.lz .pi{padding:2px 6px;font-size:13px}.lz .tm tfoot button{font-size:13px;padding:2px 0}.lz .sub,.lz .lzacc{width:100%}.lz .sub button,.lz .lzacc button{flex:1;padding:4px 6px;font-size:14px}.lz .mats .mt+.mt thead{display:none}.lz .mt td:not(:first-child){width:54px}.lz #lz-m-form .form{grid-template-columns:1fr 1fr;gap:8px}.lz .tres select{padding:6px 7px;font-size:16px}.lz .tm.kx td{padding-right:6px}}
+.solo-lectura .lz .mt,.solo-lectura .lz input.min{pointer-events:none}
 .solo-lectura .lz [data-w]{display:none!important}.solo-lectura .lz .dias button,.solo-lectura .lz .tarea,.solo-lectura .lz .vis select{pointer-events:none}
 </style>
 </head>
@@ -1253,7 +1284,7 @@
 
   <footer>
     <span>Performancia en la Industria SAC · Lima, Perú</span>
-    <span><span id="version-app">v56 · limpieza</span> · <button id="estado-conexion" onclick="recargarTodo()"
+    <span><span id="version-app">v57 · materiales</span> · <button id="estado-conexion" onclick="recargarTodo()"
       title="Volver a pedir los datos a Supabase" style="color:inherit">Modo demostración</button></span>
   </footer>
 
@@ -7311,7 +7342,8 @@ async function fichaDeudaArranque(id){
 // ===============================================================
 // LIMPIEZA POR CASA · v56
 // Todo vive aquí dentro: no comparte nombres con el resto de la
-// página. En la base son las tablas limp_* (limpieza-casas.sql).
+// página. En la base son las tablas limp_* (limpieza-casas.sql) y, desde
+// v57, los materiales (materiales-limpieza.sql).
 //
 // Una semana se identifica por su número corrido (n): la 1 es la
 // del lunes 7 de diciembre de 2026. En la base va la fecha de ese
@@ -7322,7 +7354,7 @@ const $=i=>document.getElementById('lz-'+i);
 let raiz=document.createElement('div');
 let CASAS=[],CASASR=[],COMUN=[];
 let S={vista:'lim',semana:0,persona:'',casa:'',abierto:false,menu:false,editar:false,ficha:null,
- gente:[],propias:{},reg:{},vis:{},libre:{},fotos:[],hist:[],mes:null,b:null,det:null,inac:false,fc:{}};
+ gente:[],mats:[],kar:[],revi:{},revf:{},ini:{},fij:{},socios:[],medit:false,mv:'est',kmas:0,propias:{},reg:{},vis:{},libre:{},fotos:[],hist:[],mes:null,b:null,det:null,inac:false,fc:{}};
 
 const LUNES1=new Date(2026,11,7);
 const actual=()=>Math.max(1,Math.floor((new Date()-LUNES1)/6048e5)+1);
@@ -7358,15 +7390,17 @@ const HAMB='<svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor
 async function filas(tabla,orden,asc=true){
  const l=[];
  for(let i=0;;i+=1000){
-  const{data,error}=await sb.from(tabla).select('*').order(orden,{ascending:asc}).order({limp_visitas:'propiedad',limp_avance:'tarea_id'}[tabla]||orden,{ascending:asc}).range(i,i+999);
+  const{data,error}=await sb.from(tabla).select('*').order(orden,{ascending:asc}).order({limp_visitas:'propiedad',limp_avance:'propiedad',limp_revision:'propiedad'}[tabla]||orden,{ascending:asc}).order({limp_avance:'tarea_id',limp_revision:'material_id',limp_fijos:'material_id'}[tabla]||orden,{ascending:asc}).range(i,i+999);
   if(error)throw error;
   l.push(...data);if(data.length<1000)return l;
  }
 }
 async function traer(){
- const[cp,ge,ta,vi,li,av,re,fo]=await Promise.all([
+ const[cp,ge,ta,vi,li,av,re,fo,ma,ka,rv,nn,so,fi]=await Promise.all([
   filas('config_propiedad','propiedad'),filas('limp_personal','codigo'),filas('limp_tareas','id'),filas('limp_visitas','semana'),
-  filas('limp_libres','mes'),filas('limp_avance','semana'),filas('limp_registro','id',false),filas('limp_fotos','id',false)]);
+  filas('limp_libres','mes'),filas('limp_avance','semana'),filas('limp_registro','id',false),filas('limp_fotos','id',false),
+  filas('limp_materiales','id'),filas('limp_kardex','id'),filas('limp_revision','semana'),filas('limp_inicio','propiedad'),
+  filas('pagadores','orden').catch(()=>[]),filas('limp_fijos','propiedad')]);
  const col=p=>[p.propiedad,p.color||'#7A5EA8'],con=new Set(re.map(x=>x.propiedad));
  CASAS=cp.filter(p=>p.activa).map(col);CASASR=cp.filter(p=>p.activa||con.has(p.propiedad)).map(col);
  const act=ta.filter(t=>t.activa).sort((a,b)=>a.orden-b.orden||a.id-b.id);
@@ -7379,10 +7413,13 @@ async function traer(){
   casas:p.casas||[],fotos:S.fotos.filter(f=>f.tipo==='personal'&&f.pid===p.id).reverse()}));
  S.libre=Object.fromEntries(li.map(l=>{const[a,m]=l.mes.split('-').map(Number);return[a*12+m-1,semN(l.semana)]}));
  S.vis=Object.fromEntries(vi.map(v=>{const n=semN(v.semana);return[n+'|'+v.propiedad,{d:v.fecha?Math.round((Date.parse(v.fecha)-Date.parse(v.semana))/864e5):null,cod:codDe(v.personal_id)}]}));
+ S.fij=Object.fromEntries(fi.map(x=>[x.propiedad+'|'+x.material_id,x.cantidad]));S.mats=ma.sort((a,b)=>a.fijo-b.fijo||a.orden-b.orden||a.id-b.id);S.kar=ka;S.socios=so.filter(x=>x.activo&&x.socio).map(x=>x.nombre);
+ S.ini=Object.fromEntries(nn.map(x=>[x.propiedad,semN(x.desde)]));S.revi={};S.revf={};
+ for(const x of rv){const k=semN(x.semana)+'|'+x.propiedad;(S.revi[k]??={})[x.material_id]=x.estado;const f=iso(new Date(x.hecho_en));if(!(S.revf[k]>f))S.revf[k]=f}
  S.reg={};
  for(const a of av){const k=semN(a.semana)+'|'+a.propiedad;(S.reg[k]??={h:{},cerrada:null}).h[a.tarea_id]={cod:codDe(a.personal_id),hora:cuando(a.hecho_en,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}}
  S.hist=re.map(x=>{const n=semN(x.semana),k=n+'|'+x.propiedad;
-  if(x.vigente)S.reg[k]={h:{},cerrada:{id:x.id,cod:codDe(x.personal_id),nombre:x.quien,hora:dma(x.fecha),si:x.hechas,no:x.faltaron}};
+  if(x.vigente)S.reg[k]={h:{},cerrada:{id:x.id,cod:codDe(x.personal_id),nombre:x.quien,hora:dma(x.fecha),iso:x.fecha,si:x.hechas,no:x.faltaron}};
   return{k,c:x.propiedad,codigo:x.codigo,f:dma(x.fecha),q:x.quien,tot:x.hechas.length+x.faltaron.length,no:x.faltaron,obs:x.observaciones,
    o:x.origen==='hoja'?'De la hoja de la cocina':'Marcado en el sistema',cu:cuando(x.creado_en,{dateStyle:'short',timeStyle:'short'}),foto:x.foto_id,corr:!x.vigente}});
  for(const f of S.fotos){
@@ -7429,11 +7466,11 @@ const urlDe=ruta=>{if(!URLS.has(ruta))URLS.set(ruta,sb.storage.from('limpieza').
 function ponFotos(){for(const i of raiz.querySelectorAll('img[data-ruta]:not([src])')){if(i.closest('[hidden]'))continue;urlDe(i.dataset.ruta).then(u=>i.src=u,()=>{i.alt='No se pudo abrir la foto'})}}
 
 // ---- Animaciones: solo cuando algo cambia, nunca al marcar una tarea ----
-const calma=matchMedia('(prefers-reduced-motion:reduce)').matches,ORDEN=['lim','fot','reg','vis','per'];
+const calma=matchMedia('(prefers-reduced-motion:reduce)').matches,ORDEN=['lim','mat','fot','reg','vis','per'];
 const mueve=(e,k,o={})=>{if(e&&!calma)e.animate(k,{duration:300,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards',...o})};
 const entra=(l,x=0,y=12)=>[...l].forEach((e,i)=>mueve(e,[{opacity:0,transform:`translate(${x}px,${y}px)`},{opacity:1,transform:'none'}],{delay:Math.min(i,8)*45}));
 let A={},R={};
-const pastilla=()=>{const b=$('t-'+S.vista);$('pill').style.width=b.offsetWidth+'px';$('pill').style.transform=`translateX(${b.offsetLeft}px)`};
+const pastilla=()=>{const b=$('t-'+S.vista);$('pill').style.width=b.offsetWidth+'px';$('pill').style.transform=`translateX(${b.offsetLeft}px)`;const z=b.parentElement;if(z.scrollWidth>z.clientWidth)z.scrollLeft=b.offsetLeft-60};
 const centra=(id,n)=>{const c=$(id).querySelector(`[data-n="${n}"]`);if(c)$(id).scrollTo({left:c.offsetLeft-$(id).offsetLeft-3,behavior:calma?'auto':'smooth'})};
 function anima(){
  pastilla();const nueva=A.vista!==S.vista,bar=raiz.querySelector('.barra i'),w=bar?.style.width,mismo=A.casa===S.casa&&A.sem===S.semana;
@@ -7452,18 +7489,18 @@ function animaReg(){
  R={M,f,d};
 }
 function pinta(){
- raiz.dataset.v=S.vista;const n=actual();while(S.semana>1&&esLibre(S.semana))S.semana--;
+ raiz.dataset.v=S.vista;const n=actual();while(S.semana>1&&esLibre(S.semana))S.semana--;if(S.casa&&!empezo(S.semana,S.casa))S.casa='';
  const gr={};for(let i=n;i>0;i--)(gr[mesTx(mesDe(i))]??=[]).push(i);
  $('semana').innerHTML=Object.entries(gr).map(([m,l])=>`<optgroup label="${m}">${l.map(i=>`<option value="${i}" ${i===S.semana?'selected':''} ${esLibre(i)?'disabled':''}>${esLibre(i)?'Libre':'Semana '+num(i)}: ${rango(i)}</option>`).join('')}</optgroup>`).join('');
- $('v-lim').hidden=S.vista!=='lim';$('v-per').hidden=S.vista!=='per';$('v-vis').hidden=S.vista!=='vis';$('l-sem').style.visibility=S.vista==='lim'?'':'hidden';$('t-vis').setAttribute('aria-selected',S.vista==='vis');$('v-fot').hidden=S.vista!=='fot';$('v-reg').hidden=S.vista!=='reg';$('t-reg').setAttribute('aria-selected',S.vista==='reg');$('t-fot').setAttribute('aria-selected',S.vista==='fot');
+ $('v-lim').hidden=S.vista!=='lim';$('v-mat').hidden=S.vista!=='mat';$('t-mat').setAttribute('aria-selected',S.vista==='mat');$('v-per').hidden=S.vista!=='per';$('v-vis').hidden=S.vista!=='vis';$('l-sem').style.visibility=S.vista==='lim'?'':'hidden';$('t-vis').setAttribute('aria-selected',S.vista==='vis');$('v-fot').hidden=S.vista!=='fot';$('v-reg').hidden=S.vista!=='reg';$('t-reg').setAttribute('aria-selected',S.vista==='reg');$('t-fot').setAttribute('aria-selected',S.vista==='fot');
  $('t-lim').setAttribute('aria-selected',S.vista==='lim');$('t-per').setAttribute('aria-selected',S.vista==='per');
  const p=persona(S.persona),act=S.gente.filter(x=>x.estado==='Activo');
  $('combo').innerHTML=`<button class="abre" data-a="abre" aria-expanded="${S.abierto}">${HAMB}${p?`<span class="cod">${p.cod}</span><span>${esc(p.nombre)}</span>`:'<span>Toca para escoger</span>'}</button>`
   +(S.abierto?`<div class="lista">${act.map(x=>`<button data-a="persona" data-v="${x.cod}"><span class="cod">${x.cod}</span>${esc(x.nombre)}</button>`).join('')}<button data-w data-a="ir-nuevo">Añadir personal nuevo</button></div>`:'');
  $('p2').classList.toggle('apagado',!p);
  $('casas').innerHTML=CASAS.map(([c,col])=>{const r=reg(c),h=hechas(c),t=tareas(c).length;
-  return `<button class="casa ${S.casa===c?'si':''}" style="--c:${col}" data-a="casa" data-v="${c}" ${p?'':'disabled'} aria-pressed="${S.casa===c}"><i></i><b>${c}</b><span class="${r.cerrada?'ok':''}">${r.cerrada?'Cerrada por '+esc(r.cerrada.cod||r.cerrada.nombre):h?h+' de '+t+' listas':'Pendiente'}</span>${!r.cerrada&&S.vis[clave(c)]?.d!=null?`<span>Visita: ${diaTx(S.semana,S.vis[clave(c)].d)}</span>`:''}</button>`}).join('');
- pintaCheck(p);pintaGente();pintaVisitas();pintaFotos();pintaReg();anima();ponFotos();
+  return `<button class="casa ${S.casa===c?'si':''}" style="--c:${col}" data-a="casa" data-v="${c}" ${p&&empezo(S.semana,c)?'':'disabled'} aria-pressed="${S.casa===c}"><i></i><b>${c}</b><span class="${r.cerrada?'ok':''}">${!empezo(S.semana,c)?'Empezó después':r.cerrada?'Cerrada por '+esc(r.cerrada.cod||r.cerrada.nombre):h?h+' de '+t+' listas':'Pendiente'}</span>${!r.cerrada&&S.vis[clave(c)]?.d!=null?`<span>Visita: ${diaTx(S.semana,S.vis[clave(c)].d)}</span>`:''}</button>`}).join('');
+ pintaCheck(p);pintaMat();pintaGente();pintaVisitas();pintaFotos();pintaReg();anima();ponFotos();
 }
 let bajaTx='';
 // Menú de descarga al costado de Editar rutina
@@ -7475,7 +7512,8 @@ function pintaCheck(p){
   caja.innerHTML=`<div class="titulo"><h2>3. Checklist de ${c} <span class="chico">${x.si.length} de ${t}</span></h2>${descarga()}</div>${bajaTx?`<p class="chico" role="status">${esc(bajaTx)}</p>`:''}
   <div class="barra"><i style="width:${t?x.si.length/t*100:0}%"></i></div>
   <div class="cols"><div><p class="grupo">Se hizo</p>${l(x.si,true)||'<p class="chico">Nada marcado.</p>'}</div><div><p class="grupo">Faltó</p>${l(x.no,false)||'<p class="chico">Nada, quedó completa.</p>'}
-  <div class="fin"><span class="chico">Cerrada por ${esc(x.nombre)}, ${x.hora}</span><button class="suave" data-a="traza">Ver en Registro</button><button class="suave" data-w data-a="reabrir">Corregir</button></div></div></div>`;return}
+  <div class="fin"><span class="chico">Cerrada por ${esc(x.nombre)}, ${x.hora}</span><button class="suave" data-a="traza">Ver en Registro</button><button class="suave" data-w data-a="reabrir">Corregir</button></div></div></div>
+  <p class="grupo">Materiales al llegar</p><p>${esc(txMat(clave(c)))||'<span class="chico">No se revisaron esta semana.</span>'}</p>`;return}
  if(!p||!c){caja.innerHTML=`<div class="titulo"><h2>3. Checklist</h2>${descarga()}</div>${bajaTx?`<p class="chico" role="status">${esc(bajaTx)}</p>`:''}<p class="chico">Aparece cuando escojas el personal y la propiedad.</p>`;return}
  const t=tareas(c).length,h=hechas(c),pr=S.propias[c]||[],n=S.semana,hoy=iso(new Date()),pl=S.vis[clave(c)]?.d,fin=iso(fecha(n,6));
  const fc=S.fc[clave(c)]??(hoy>=lunes(n)&&hoy<=fin?hoy:pl!=null?iso(fecha(n,pl)):'');
@@ -7485,7 +7523,9 @@ function pintaCheck(p){
  <div class="cols"><div><p class="grupo">En todas las casas</p>${COMUN.map(x=>fila(x[0],x[1],x[2])).join('')}</div>
  <div><p class="grupo">Solo en ${c}</p>${pr.map(x=>fila(x.id,x.t,'',true)).join('')||'<p class="chico">Todavía no tiene tareas propias.</p>'}
  ${S.editar||!pr.length?`<form class="masf" id="lz-mas" data-w><input type="text" id="lz-mas-t" maxlength="80" aria-label="Tarea nueva" placeholder="Tarea propia de ${c}"><button class="suave">Añadir tarea</button></form>`:''}
- <div class="fin" data-w><label class="cierre" for="lz-cierre">Fecha en que limpió<input type="date" id="lz-cierre" value="${fc}" min="${lunes(n)}" max="${hoy<fin?hoy:fin}"></label><button class="prim" data-a="cerrar" ${h?'':'disabled'}>${h&&h<t?`Cerrar con ${t-h} pendiente${t-h>1?'s':''}`:'Cerrar limpieza'}</button></div></div></div>`;
+ ${S.editar?`<div class="fin" data-w><label class="cierre" for="lz-ini">${c} se limpia desde<select id="lz-ini">${Array.from({length:actual()+8},(_,i)=>i+1).map(i=>`<option value="${i}" ${i===(S.ini[c]||1)?'selected':''}>${rango(i)}</option>`).join('')}</select></label></div>`:''}
+ </div></div>${pintaRevision(c)}
+ <div class="fin" data-w><label class="cierre" for="lz-cierre">Fecha en que limpió<input type="date" id="lz-cierre" value="${fc}" min="${lunes(n)}" max="${hoy<fin?hoy:fin}"></label><button class="prim" data-a="cerrar" ${h?'':'disabled'}>${h&&h<t?`Cerrar con ${t-h} pendiente${t-h>1?'s':''}`:'Cerrar limpieza'}</button></div>`;
 }
 // ---- Visitas: un día por casa y por semana ----
 const DIAS=['L','M','M','J','V','S','D'],FERIADOS=['1-1','5-1','6-7','6-29','7-23','7-28','7-29','8-6','8-30','10-8','11-1','12-8','12-9','12-25'],SANTA=['2027-3-25','2027-3-26','2028-4-13','2028-4-14'];
@@ -7495,25 +7535,33 @@ const feriado=f=>{const k=(f.getMonth()+1)+'-'+f.getDate();return FERIADOS.inclu
 // ---- Descargar mes en PDF ----
 // Hoja para la puerta de la cocina: una por casa, en blanco y sin mucha tinta
 function pdfMes(m,solo){
- const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'landscape'}),vale=conVisita(m),lib=libreDe(m);
- CASAS.filter(([c])=>!solo||c===solo).forEach(([c,col],i)=>{
-  if(i)doc.addPage();
-  const ts=[...COMUN.map(x=>x[1]),...S.propias[c].map(x=>x.t)],alto=Math.max(8,Math.min(13,102/ts.length));
-  doc.setFillColor(0);for(const[x,y]of[[6,6],[286,6],[6,199],[286,199]])doc.rect(x,y,5,5,'F');
-  doc.setFillColor(col).rect(16,10,4,15,'F');
-  doc.setTextColor(0).setFont('helvetica','bold').setFontSize(24).text(c,24,18);doc.setFont('helvetica','normal').setFontSize(13).text('Limpieza de '+mesTx(m).toLowerCase(),24,25);
-  doc.setFontSize(11).text('Escribe tu nombre y la fecha. Marca solo lo que limpiaste.',280,18,{align:'right'}).text('Usa lapicero azul o negro.',280,24,{align:'right'});
-  const vac=vale.map(()=>'');
-  doc.autoTable({startY:30,margin:{left:16,right:16,bottom:10},theme:'grid',
-   head:[['Actividad',...vale.map(n=>{const v=S.vis[n+'|'+c];return 'SEMANA '+num(n)+'\n'+rango(n)+(v?.d!=null?'\nVisita: '+diaTx(n,v.d):'')})]],
-   body:[[{content:'Nombre de quien limpió',styles:{minCellHeight:15,fontStyle:'bold'}},...vac],[{content:'Fecha en que limpió',styles:{minCellHeight:12,fontStyle:'bold'}},...vale.map(()=>({content:'/            /',styles:{textColor:120,fontSize:13}}))],
-    ...ts.map(t=>[t,...vale.map(()=>({content:'',caja:true}))]),[{content:'Observaciones',styles:{minCellHeight:15}},...vac]],
-   styles:{fontSize:11.5,cellPadding:{horizontal:2.5,vertical:1.2},minCellHeight:alto,textColor:0,lineColor:[60,60,60],lineWidth:.3,valign:'middle',halign:'center'},
-   headStyles:{fillColor:[235,235,235],textColor:0,fontSize:11},columnStyles:{0:{cellWidth:69,halign:'left'},...Object.fromEntries(vale.map((_,j)=>[j+1,{cellWidth:196/vale.length}]))},
-   didParseCell:d=>{if(d.section==='head'&&!d.column.index)d.cell.styles.halign='left'},
-   didDrawCell:d=>{if(d.cell.raw?.caja)doc.setDrawColor(0).setLineWidth(.5).rect(d.cell.x+d.cell.width/2-3.2,d.cell.y+d.cell.height/2-3.2,6.4,6.4)}});
-  doc.setTextColor(60).setFontSize(10).text(`Hoja ${c} ${Math.floor(m/12)}-${String(m%12+1).padStart(2,'0')}`+(lib?`. Semana libre, sin visitas: ${rango(lib)}`:''),16,203);
-  doc.text('Para la foto: hoja completa, derecha y con luz.',280,203,{align:'right'});
+ // Una sola cara por casa: materiales y tareas, con una columna por semana.
+ // Así una foto trae todo.
+ const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),lib=libreDe(m),l=matsAct();let hojas=0;
+ CASAS.filter(([c])=>!solo||c===solo).forEach(([c,col])=>{
+  const vale=conVisita(m).filter(n=>empezo(n,c));if(!vale.length)return;
+  if(hojas++)doc.addPage();
+  const ts=[...COMUN.map(x=>x[1]),...S.propias[c].map(x=>x.t)],an=126/vale.length,paso=Math.min(an/3,14),
+   alto=Math.max(5.6,Math.min(9.5,(l.length?177:186)/(ts.length+l.length))),vac=vale.map(()=>''),
+   x3=d=>d.cell.x+d.cell.width/2-paso,sec={fillColor:[235,235,235],fontStyle:'bold',minCellHeight:7};
+  doc.setFillColor(0);for(const[x,y]of[[5,5],[200,5],[5,287],[200,287]])doc.rect(x,y,5,5,'F');
+  doc.setFillColor(col).rect(14,12,4,15,'F');
+  doc.setTextColor(0).setFont('helvetica','bold').setFontSize(23).text(c,22,20);doc.setFont('helvetica','normal').setFontSize(12.5).text('Limpieza de '+mesTx(m).toLowerCase(),22,27);
+  doc.setFontSize(10.5).text('Llena una columna por semana.',196,20,{align:'right'}).text('Usa lapicero azul o negro.',196,26,{align:'right'});
+  doc.autoTable({startY:32,margin:{left:14,right:14,bottom:14},theme:'grid',
+   head:[['',...vale.map(n=>{const v=S.vis[n+'|'+c];return 'SEMANA '+num(n)+'\n'+rango(n)+(v?.d!=null?'\nVisita: '+diaTx(n,v.d):'')})]],
+   body:[[{content:'Nombre de quien limpió',styles:{fontStyle:'bold',minCellHeight:11}},...vac],[{content:'Fecha en que limpió',styles:{fontStyle:'bold',minCellHeight:9}},...vale.map(()=>({content:'/         /',styles:{textColor:120}}))],
+    ...(l.length?[[{content:'1. Al llegar: ¿qué hay?',styles:sec},...vale.map(()=>({content:'',rot:true,styles:sec}))],...l.map(x=>[conN(c,x),...vale.map(()=>({content:'',tres:true}))])]:[]),
+    [{content:(l.length?'2. ':'')+'¿Qué limpiaste?',styles:sec},...vale.map(()=>({content:'Hecho',styles:{...sec,fontStyle:'normal',fontSize:9}}))],...ts.map(t=>[t,...vale.map(()=>({content:'',caja:true}))]),
+    [{content:'Observaciones',styles:{minCellHeight:13,fontStyle:'bold'}},...vac]],
+   styles:{fontSize:alto<7?9.5:10.5,cellPadding:{horizontal:2,vertical:.5},minCellHeight:alto,textColor:0,lineColor:[60,60,60],lineWidth:.25,valign:'middle',halign:'center'},
+   headStyles:{fillColor:[255,255,255],textColor:0,fontSize:9.5},columnStyles:{0:{cellWidth:56,halign:'left'},...Object.fromEntries(vale.map((_,j)=>[j+1,{cellWidth:an}]))},
+   didDrawCell:d=>{const r=d.cell.raw,y=d.cell.y+d.cell.height/2;doc.setDrawColor(0).setLineWidth(.4);
+    if(r?.caja)doc.rect(d.cell.x+d.cell.width/2-2.4,y-2.4,4.8,4.8);
+    if(r?.tres)for(let j=0;j<3;j++)doc.rect(x3(d)+paso*j-2.2,y-2.2,4.4,4.4);
+    if(r?.rot){doc.setFont('helvetica','normal').setFontSize(9).setTextColor(0);ESTADOS.forEach(([,t],j)=>doc.text(t,x3(d)+paso*j,y+1.1,{align:'center'}))}}});
+  doc.setTextColor(60).setFontSize(9).text(`Hoja ${c} ${Math.floor(m/12)}-${String(m%12+1).padStart(2,'0')}`+(lib?`. Semana libre: ${rango(lib)}`:''),14,290);
+  doc.text('Para la foto: hoja completa, derecha y con luz.',196,290,{align:'right'});
  });
  return doc.output('blob');
 }
@@ -7521,30 +7569,33 @@ function pdfMes(m,solo){
 // integrity hace que el navegador rechace el archivo si cambió.
 let pdfListo=null;
 const guion=(src,integrity)=>new Promise((si,no)=>{const s=document.createElement('script');Object.assign(s,{src,integrity,crossOrigin:'anonymous',onload:si,onerror:()=>{s.remove();no(new Error('no cargó '+src))}});document.head.appendChild(s)});
-async function baja(m,solo,di){
+const baja=(m,solo,di)=>bajaPdf(()=>pdfMes(m,solo),`Limpieza ${solo?solo+' ':''}${mesTx(m)}.pdf`,di);
+async function bajaPdf(hace,nombre,di){
  di('Preparando el PDF...');
  try{
   pdfListo??=guion('https://cdn.jsdelivr.net/npm/jspdf@3.0.1/dist/jspdf.umd.min.js','sha384-ytX5osgYad9GPnagB0k+CxKTir/bsE7AfpzvCnQ7owfeWuDd+2l2y0PSIqRK+z/2')
    .then(()=>guion('https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js','sha384-voAWf+DQNBx+Eya8tGEw2DHSo8aPM0bTyJhi+ZbLLfV6HzrvPV/UqIvc3+ULj7bS'));
   await pdfListo;
-  const a=document.createElement('a'),u=URL.createObjectURL(pdfMes(m,solo));
-  a.href=u;a.download=`Limpieza ${solo?solo+' ':''}${mesTx(m)}.pdf`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+  const a=document.createElement('a'),u=URL.createObjectURL(hace());
+  a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
   di('Descargado: '+a.download);
  }catch(e){pdfListo=null;console.error('Limpieza PDF:',e);di('No se pudo preparar el PDF. Revisa tu internet y toca otra vez.')}
 }
 const irMes=m=>{S.mes=m};
+const casasDe=n=>CASAS.filter(([c])=>empezo(n,c));
 function pintaVisitas(){
  const hoy=actual(),ini=new Date();ini.setHours(0,0,0,0);S.mes??=mesDe(hoy);
  const y=Math.floor(S.mes/12),y0=Math.floor(PRIMERO/12),y1=Math.floor(mesDe(hoy)/12)+1,sems=semanasDe(S.mes),vale=conVisita(S.mes),lib=libreDe(S.mes);
- $('baja-tx').textContent='Baja '+mesTx(S.mes).toLowerCase()+': una hoja por casa para la puerta de la cocina, lista para llenar a mano.';
+ $('baja-tx').textContent='Baja '+mesTx(S.mes).toLowerCase()+': una hoja por casa para la puerta de la cocina. Trae los materiales y las tareas, con una columna por semana.';
  $('anio').innerHTML=`<button data-a="anio" data-v="${y-1}" ${y<=y0?'disabled':''} aria-label="Año anterior">‹</button><h2>${y}</h2><button data-a="anio" data-v="${y+1}" ${y>=y1?'disabled':''} aria-label="Año siguiente">›</button>`;
  $('meses').innerHTML=MESES.map((x,i)=>`<button data-a="mes" data-v="${y*12+i}" ${y*12+i<PRIMERO?'disabled':''} aria-pressed="${y*12+i===S.mes}" aria-label="${x} ${y}">${x.slice(0,3)}</button>`).join('');
- const tot=vale.length*CASAS.length,cf=vale.reduce((t,n)=>t+CASAS.filter(([c])=>S.vis[n+'|'+c]?.d!=null).length,0),he=vale.reduce((t,n)=>t+CASAS.filter(([c])=>S.reg[n+'|'+c]?.cerrada).length,0);
+ const tot=vale.reduce((t,n)=>t+casasDe(n).length,0),cf=vale.reduce((t,n)=>t+CASAS.filter(([c])=>S.vis[n+'|'+c]?.d!=null).length,0),he=vale.reduce((t,n)=>t+CASAS.filter(([c])=>S.reg[n+'|'+c]?.cerrada).length,0);
  $('mes-tit').innerHTML=`<h2>${mesTx(S.mes)}</h2><p class="chico">${vale.length} semanas de limpieza${lib?' y 1 libre':''}. ${cf} de ${tot} visitas con fecha, ${he} hechas. Toca el día en que se limpia cada casa; tócalo otra vez para quitarlo.</p>`;
  const act=S.gente.filter(x=>x.estado==='Activo');
  const una=n=>{if(n===lib)return `<div class="colu lib ${n===hoy?'hoy':''}" style="--f:${CASAS.length+2}" data-n="${n}"><div class="cz"><h2>Libre</h2><span class="chico">${rango(n)}</span><span class="chico">Sin visitas</span></div></div>`;
   const con=CASAS.filter(([c])=>S.vis[n+'|'+c]?.d!=null).length;
-  return `<div class="colu ${n===hoy?'hoy':''}" style="--f:${CASAS.length+2}" data-n="${n}"><div class="cz"><h2>Semana ${num(n)}</h2><span class="chico">${rango(n)}</span><span class="chico">${n===hoy?'Esta semana, ':''}${con} de ${CASAS.length} con fecha</span></div>${CASAS.map(([c,col])=>{
+  return `<div class="colu ${n===hoy?'hoy':''}" style="--f:${CASAS.length+2}" data-n="${n}"><div class="cz"><h2>Semana ${num(n)}</h2><span class="chico">${rango(n)}</span><span class="chico">${n===hoy?'Esta semana, ':''}${con} de ${casasDe(n).length} con fecha</span></div>${CASAS.map(([c,col])=>{
+   if(!empezo(n,c))return `<div class="vis antes" style="--c:${col}"><b><i></i>${c}</b><span>Todavía no se limpiaba</span></div>`;
    const k=n+'|'+c,v=S.vis[k]||{},cerr=S.reg[k]?.cerrada,hay=v.d!=null;
    const [tx,cl]=cerr?['Hecha por '+esc(cerr.cod||cerr.nombre)+', '+esc(cerr.hora),'ok']:!hay?['Sin fecha','']:fecha(n,v.d)<ini?[diaTx(n,v.d)+', sin cerrar','mal']:[diaTx(n,v.d)+', programada',''];
    const gente=act.concat(S.gente.filter(x=>x.cod===v.cod&&x.estado!=='Activo'));
@@ -7577,7 +7628,7 @@ function sueltaHoja(){hoja=leida=null;$('h-rev').innerHTML='';$('h-img').hidden=
 function abreHoja(tx){
  const c=$('h-casa').value,m=+$('h-mes').value,hoy=actual();
  leida={c,m,ts:[...COMUN.map(x=>[x[0],x[1]]),...(S.propias[c]||[]).map(x=>[x.id,x.t])],
-  sem:conVisita(m).filter(n=>n<=hoy).map(n=>({n,cod:'',nombre:'',fecha:'',t:{},obs:''}))};
+  sem:conVisita(m).filter(n=>n<=hoy&&empezo(n,c)).map(n=>({n,cod:'',nombre:'',fecha:'',t:{},obs:'',m:{}}))};
  $('h-solo').hidden=!hoja?.blob;$('h-tx').textContent=tx;pintaRev();
 }
 function pintaRev(){
@@ -7586,11 +7637,12 @@ function pintaRev(){
   `<div class="rev"><p class="grupo" style="margin-top:0">Semana ${num(s.n)}, ${rango(s.n)}</p><div class="form" style="margin-top:4px"><label class="c">Quién limpió<select data-r="cod" data-i="${i}"><option value="">Otra persona</option>${S.gente.filter(p=>p.estado==='Activo').map(p=>`<option value="${p.cod}">${p.cod} ${esc(p.nombre)}</option>`).join('')}</select></label>
   <label class="c">Nombre, si es otra persona<input type="text" data-r="nombre" data-i="${i}" maxlength="60"></label>
   <label class="c">Fecha<input type="date" data-r="fecha" data-i="${i}" min="${lunes(s.n)}" max="${H<iso(fecha(s.n,6))?H:iso(fecha(s.n,6))}"></label><label class="c">Observaciones<input type="text" data-r="obs" data-i="${i}" maxlength="300"></label></div>
-  <div class="checks">${leida.ts.map(([id,t])=>`<label><input type="checkbox" data-r="t" data-i="${i}" data-t="${id}">${esc(t)}</label>`).join('')}</div></div>`).join('')
+  <div class="checks">${leida.ts.map(([id,t])=>`<label><input type="checkbox" data-r="t" data-i="${i}" data-t="${id}">${esc(t)}</label>`).join('')}</div>
+  ${matsAct().length?`<div class="titulo"><p class="grupo" style="margin:10px 0 0">Materiales al llegar</p><button type="button" class="suave" data-a="rtodo" data-v="${i}">Lo demás, Hay</button></div><div id="lz-rm-${i}">${marcas('rmat',i+'|',s.m,false,$('h-casa').value)}</div>`:''}</div>`).join('')
   +(libres?'<div class="fin"><button class="prim" data-a="guardahoja">Guardar en el registro</button><span class="chico">Deja en blanco las semanas que la hoja no tenga.</span></div>':'<p class="chico">Todas las semanas de este mes ya están registradas.</p>');
 }
 async function guardaHoja(){
- const{c,m}=leida,con=leida.sem.filter(s=>!S.reg[s.n+'|'+c]?.cerrada&&(s.cod||s.nombre.trim()||s.fecha||s.obs.trim()||Object.values(s.t).some(Boolean))),di=t=>{$('h-tx').textContent=t;$('h-tx').scrollIntoView({block:'center',behavior:calma?'auto':'smooth'})};
+ const{c,m}=leida,con=leida.sem.filter(s=>!S.reg[s.n+'|'+c]?.cerrada&&(s.cod||s.nombre.trim()||s.fecha||s.obs.trim()||Object.values(s.t).some(Boolean)||Object.keys(s.m).length)),di=t=>{$('h-tx').textContent=t;$('h-tx').scrollIntoView({block:'center',behavior:calma?'auto':'smooth'})};
  if(!con.length)return di('Llena al menos una semana.');
  for(const s of con){
   if(!s.cod&&!s.nombre.trim())return di(`Falta quién limpió en la semana ${num(s.n)}.`);
@@ -7599,6 +7651,8 @@ async function guardaHoja(){
  const ult=con[con.length-1].n;
  if(await guarda(async()=>{
   if(!hoja.id){hoja={id:await sube(hoja.blob,{tipo:'hoja',propiedad:c,mes:mesIso(m)})}}
+  const mt=con.flatMap(s=>Object.entries(s.m).map(([id,e])=>({propiedad:c,semana:lunes(s.n),material_id:+id,estado:e,personal_id:idDe(s.cod)})));
+  if(mt.length)await va(sb.from('limp_revision').upsert(mt,{onConflict:'propiedad,semana,material_id'}));
   await va(sb.rpc('limp_registrar',{p_propiedad:c,p_origen:'hoja',p_foto:hoja.id,p_semanas:con.map(s=>({semana:lunes(s.n),fecha:s.fecha,personal_id:idDe(s.cod),quien:s.nombre,hechas:Object.keys(s.t).filter(k=>s.t[k]).map(Number),observaciones:s.obs}))}));
  },()=>{sueltaHoja();$('h-tx').textContent='';irReg(ult,c);if(con.length>1){S.b.n='';S.det=null}})){avisoSuelto(`Guardado: ${con.length} semana${con.length>1?'s':''} de ${c}.`);scrollTo({top:0,behavior:calma?'auto':'smooth'})}
 }
@@ -7630,6 +7684,133 @@ async function guardaForm(){
   if(quitadas.length){await va(sb.from('limp_fotos').update({anulada:true}).in('id',quitadas));quitadas=[]}
  },cierraForm);
 }
+// ---- Materiales · v57 ----
+// Huamachuco es la base: ahí entra lo que se compra y de ahí sale a
+// las casas. Flor marca al llegar si hay, queda poco o falta. En la
+// base son limp_materiales, limp_kardex, limp_revision y limp_inicio
+// (materiales-limpieza.sql). El kardex no se borra: se anula.
+const ESTADOS=[['hay','Hay'],['poco','Poco'],['falta','Falta']],TIPOS={compra:'Compra',envio:'Se llevó a',baja:'Baja'};
+const empezo=(n,c)=>n>=(S.ini[c]||1);
+const nomMat=id=>S.mats.find(m=>m.id===id)?.nombre||'';
+const fijoEn=(c,m)=>m.fijo?S.fij[c+'|'+m.id]||0:0,conN=(c,m)=>m.nombre+(fijoEn(c,m)?` (${fijoEn(c,m)})`:'');
+const matsAct=()=>S.mats.filter(m=>m.activo);
+const revDe=k=>S.revi[k]||{};
+const marcas=(ac,pre,r,ids,c)=>{const l=matsAct(),mit=Math.ceil(l.length/2);
+ return `<div class="mats">${[l.slice(0,mit),l.slice(mit)].filter(x=>x.length).map(g=>`<table class="mt"><thead><tr><th>Material</th>${ESTADOS.map(([,t])=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${g.map(m=>`<tr><td>${esc(conN(c,m))}</td>${ESTADOS.map(([x,t])=>`<td><button type="button" ${ids?`id="lz-m-${m.id}-${x}"`:''} data-a="${ac}" data-v="${pre}${m.id}|${x}" data-e="${x}" aria-pressed="${r[m.id]===x}" aria-label="${esc(m.nombre)}: ${t}"><i></i></button></td>`).join('')}</tr>`).join('')}</tbody></table>`).join('')}</div>`};
+// Mismo orden que usa la base para saber si alcanza
+const ordenK=(a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:(a.tipo!=='compra')-(b.tipo!=='compra')||a.id-b.id;
+const enBase=id=>S.kar.reduce((t,x)=>x.vigente&&x.material_id===id?t+(x.tipo==='compra'?x.cantidad:-x.cantidad):t,0);
+// Lo último que se sabe de un material en una casa. Si después de la
+// revisión se llevó más, ya está repuesto.
+function estadoEn(c,id){
+ let r=null;
+ for(let n=actual();n>0&&!r;n--){const k=n+'|'+c,e=revDe(k)[id];if(e)r={e,f:S.reg[k]?.cerrada?.iso||S.revf[k]}}
+ const env=S.kar.filter(x=>x.vigente&&x.tipo==='envio'&&x.propiedad===c&&x.material_id===id).sort(ordenK).pop();
+ return{e:r?.e||null,f:r?.f||null,rep:env&&(!r||env.fecha>=r.f)?env:null};
+}
+const pendientesDe=c=>matsAct().map(m=>({m,...estadoEn(c,m.id)})).filter(x=>(x.e==='falta'||x.e==='poco')&&!x.rep).sort((a,b)=>(a.e!=='falta')-(b.e!=='falta'));
+const ultimaRev=c=>{for(let n=actual();n>0;n--){const k=n+'|'+c;if(Object.keys(revDe(k)).length)return S.reg[k]?.cerrada?.iso||S.revf[k]}return null};
+const txMat=k=>{const r=revDe(k),de=e=>S.mats.filter(m=>r[m.id]===e).map(m=>m.nombre),f=de('falta'),p=de('poco');
+ return !Object.keys(r).length?'':f.length||p.length?[f.length?'Faltaba: '+f.join(', '):'',p.length?'Quedaba poco: '+p.join(', '):''].filter(Boolean).join('. '):'Había de todo'};
+const copia=async(t,ok)=>{try{await navigator.clipboard.writeText(t);avisoSuelto(ok)}catch{prompt('Copia este texto:',t)}};
+
+// Lo que se marca al llegar, dentro del checklist de la semana
+let cola=Promise.resolve();              // las marcas se guardan en orden, sin congelar la pantalla
+function pintaRevision(c){
+ const k=clave(c),r=revDe(k),l=matsAct(),n=l.filter(m=>r[m.id]).length;
+ return l.length?`<div class="titulo" style="margin-top:22px"><p class="grupo" style="margin:0">Materiales al llegar <span class="chico">${n} de ${l.length} revisados</span></p>${n<l.length?'<button class="suave" data-w data-a="todohay">Lo demás, Hay</button>':''}</div>
+  ${marcas('mat','',r,true,c)}`:'';
+}
+function marcaMat(ids,e){
+ const c=S.casa,k=clave(c),sem=lunes(S.semana),h=(S.revi[k]??={}),antes=ids.map(id=>[id,h[id]]);
+ for(const id of ids)e?h[id]=e:delete h[id];
+ S.revf[k]=iso(new Date());pinta();
+ const p=idDe(S.persona);
+ cola=cola.then(async()=>{
+  const{error}=e?await sb.from('limp_revision').upsert(ids.map(id=>({propiedad:c,semana:sem,material_id:id,estado:e,personal_id:p})),{onConflict:'propiedad,semana,material_id'})
+   :await sb.from('limp_revision').delete().eq('propiedad',c).eq('semana',sem).in('material_id',ids);
+  if(error)throw error;
+ }).catch(x=>{const g=(S.revi[k]??={});for(const[id,v]of antes)v?g[id]=v:delete g[id];avisoSuelto('No se guardó el material: '+(x.message||x));if(raiz.isConnected)pinta()});
+}
+
+function pintaMat(){
+ const hoy=iso(new Date()),mes=hoy.slice(0,7),l=matsAct(),pon=(id,html)=>{const e=$(id),v=e.value;e.innerHTML=html;if([...e.options].some(o=>o.value===v))e.value=v};
+ for(const x of ['est','kar','inq']){$('mv-'+x).hidden=S.mv!==x||(x==='est'&&!!mov);$('mb-'+x).setAttribute('aria-pressed',S.mv===x)}
+ const comprado=id=>S.kar.some(x=>x.vigente&&x.material_id===id),corto=t=>`<span class="lar">${t}</span><span class="cor">${t.slice(0,3)}</span>`,CE={hay:'Hay',poco:'Poco',falta:'Falta'};
+ const base=m=>{const b=enBase(m.id),[t,cl]=!comprado(m.id)?['','nd']:b<=0?['comprar','falta']:b<m.minimo?['poco','poco']:['',''];return `<span class="pi ${cl}">${b}${t?`<span class="lar"> ${t}</span>`:''}</span>`};
+ const casa=(c,m)=>{const x=estadoEn(c,m.id),n=fijoEn(c,m);if(m.fijo&&(x.rep||!x.e||x.e==='hay'))return `<span class="pi ${n?'':'nd'}">${n||'–'}</span>`;return x.rep&&x.e!=='hay'?'<span class="pi hay">Llegó</span>':x.e?`<span class="pi ${x.e}">${CE[x.e]}</span>`:'<span class="pi nd">–</span>'};
+ $('m-stock').innerHTML=!l.length?'<p class="chico">No hay materiales en la lista.</p>'
+  :S.medit?`<table class="tm ed"><thead><tr><th>Material</th><th>Avisar con menos de</th><th>Fijo</th><th></th></tr></thead><tbody>${l.map(m=>`<tr><td>${esc(m.nombre)}</td><td><input type="number" class="min" min="0" max="999" value="${m.minimo}" data-min="${m.id}" aria-label="Avisar con menos de, ${esc(m.nombre)}"></td><td><input type="checkbox" data-fijo="${m.id}" ${m.fijo?'checked':''} aria-label="${esc(m.nombre)} es fijo de la casa"></td><td><button class="quita" data-w data-a="quitamat" data-v="${m.id}">Quitar</button></td></tr>`).join('')}</tbody></table>${l.some(m=>m.fijo)?`<table class="tm" style="margin-top:18px"><thead><tr><th>Cuántos hay</th>${CASAS.map(([c,col])=>`<th style="--c:${col}">${corto(c)}</th>`).join('')}</tr></thead><tbody>${l.filter(m=>m.fijo).map(m=>`<tr><td>${esc(m.nombre)}</td>${CASAS.map(([c])=>`<td><input type="number" class="min" min="0" max="99" value="${fijoEn(c,m)}" data-fn="${c}|${m.id}" aria-label="${esc(m.nombre)} en ${c}"></td>`).join('')}</tr>`).join('')}</tbody></table>`:''}`
+  :`<table class="tm"><thead><tr><th>Material</th><th style="--c:var(--faja)">${corto('Huamachuco')}<small>stock</small></th>${CASAS.map(([c,col])=>{const f=ultimaRev(c);return `<th style="--c:${col}">${corto(c)}<small>${f?dma(f).slice(0,5):'–'}</small></th>`}).join('')}</tr></thead>
+  <tbody>${l.map((m,i)=>`${m.fijo&&!l[i-1]?.fijo?`<tr class="sep"><td colspan="${CASAS.length+2}">Fijos en cada casa</td></tr>`:''}<tr><td>${esc(m.nombre)}</td><td>${base(m)}</td>${CASAS.map(([c])=>`<td>${casa(c,m)}</td>`).join('')}</tr>`).join('')}</tbody>
+  <tfoot><tr data-w><td>Reponer</td><td></td>${CASAS.map(([c])=>`<td>${pendientesDe(c).length?`<button data-a="llevar" data-v="${c}" aria-label="Llevar a ${c} lo que falta">Llevar</button>`:''}</td>`).join('')}</tr>
+  <tr><td>Para Flor</td><td></td>${CASAS.map(([c])=>`<td>${ultimaRev(c)?`<button data-a="copiaflor" data-v="${c}" aria-label="Copiar para Flor lo de ${c}">Copiar</button>`:''}</td>`).join('')}</tr></tfoot></table>`;
+ $('m-editar').textContent=S.medit?'Listo':'Editar';$('m-mas').hidden=!S.medit;
+ // kardex
+ const meses=[...new Set([mes,...S.kar.map(x=>x.fecha.slice(0,7))])].sort().reverse(),mtx=x=>mesTx(+x.slice(0,4)*12+ +x.slice(5)-1);
+ pon('k-mat','<option value="">Material</option>'+S.mats.filter(m=>m.activo||S.kar.some(x=>x.material_id===m.id)).map(m=>`<option value="${m.id}">${esc(m.nombre)}</option>`).join(''));
+ pon('k-casa','<option value="">Lugar</option><option value="*">Huamachuco</option>'+CASASR.map(([c])=>`<option>${c}</option>`).join(''));
+ pon('k-mes','<option value="">Mes</option>'+meses.map(x=>`<option value="${x}">${mtx(x)}</option>`).join(''));
+ pon('i-casa','<option value="">Todas las casas</option>'+CASAS.map(([c])=>`<option>${c}</option>`).join(''));
+ pon('i-mes',meses.map(x=>`<option value="${x}">${mtx(x)}</option>`).join(''));
+ const saldo={},queda=new Map();for(const x of [...S.kar].sort(ordenK))if(x.vigente){saldo[x.material_id]=(saldo[x.material_id]||0)+(x.tipo==='compra'?x.cantidad:-x.cantidad);queda.set(x.id,saldo[x.material_id])}
+ const fm=$('k-mat').value,fc=$('k-casa').value,fs=$('k-mes').value,fil=S.kar.filter(x=>(!fm||x.material_id===+fm)&&(!fc||(fc==='*'?x.tipo!=='envio':x.propiedad===fc))&&(!fs||x.fecha.startsWith(fs))).sort(ordenK).reverse(),ver=fil.slice(0,S.kmas||60);
+ $('k-lista').innerHTML=ver.length?`<table class="tm kx"><thead><tr><th>Fecha</th><th>Material</th><th>Movimiento</th><th>Cant.</th><th>Queda</th><th></th></tr></thead><tbody>${ver.map(x=>`<tr class="${x.vigente?'':'vieja'}"><td>${dma(x.fecha).slice(0,5)}</td><td>${esc(nomMat(x.material_id))}</td><td><b>${x.tipo==='envio'?'A '+esc(x.propiedad):TIPOS[x.tipo]}</b><small>${x.costo!=null?'S/ '+Number(x.costo).toFixed(2)+', ':''}${esc(x.quien)}${x.nota?', '+esc(x.nota):''}</small></td><td><span class="lznum ${x.tipo==='compra'?'ok':'mal'}">${x.tipo==='compra'?'+':'−'}${x.cantidad}</span></td><td><span class="lznum">${x.vigente?queda.get(x.id):'–'}</span></td><td>${x.vigente?`<button class="quita" data-w data-a="anulamov" data-v="${x.id}">Anular</button>`:'<small>Anulado</small>'}</td></tr>`).join('')}</tbody></table>${fil.length>ver.length?'<button class="suave" data-a="kmas" style="margin-top:12px">Ver más</button>':''}`:'<p class="chico">No hay movimientos con ese filtro.</p>';
+}
+// ---- Formulario de compra, salida o baja ----
+let mov=null;
+function abreMov(tipo,casa=''){
+ mov={tipo};const ped=new Set(tipo==='envio'&&casa?pendientesDe(casa).map(x=>x.m.id):[]),ult=[...S.kar].sort((a,b)=>b.id-a.id)[0]?.quien||'';
+ $('n-tit').textContent={compra:'Compra',envio:'Llevar a una casa',baja:'Dar de baja'}[tipo];
+ $('n-casa').innerHTML='<option value="">Escoge</option>'+CASAS.map(([c])=>`<option ${c===casa?'selected':''}>${c}</option>`).join('');
+ $('n-casa').closest('label').hidden=tipo!=='envio';$('n-fecha').value=$('n-fecha').max=iso(new Date());$('n-quien').value=ult;$('n-nota').value='';
+ $('n-nota').placeholder=tipo==='baja'?'Por qué: se rompió, se perdió, se contó mal':'Nota (opcional)';
+ $('gentes').innerHTML=[...new Set([...S.socios,...S.kar.map(x=>x.quien)])].map(x=>`<option value="${esc(x)}">`).join('');
+ $('n-cant').innerHTML=matsAct().filter(m=>tipo==='compra'||enBase(m.id)>0||ped.has(m.id)).map(m=>{const b=enBase(m.id);return `<div><span>${esc(m.nombre)}<small>${b>0?'hay '+b:tipo==='compra'?'hay 0':'comprar primero'}</small></span>${tipo==='compra'?`<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="S/" data-c="${m.id}" aria-label="Costo total de ${esc(m.nombre)} en soles">`:''}<input type="number" min="0" step="1" inputmode="numeric" ${tipo==='compra'?'':`max="${b}"`} placeholder="Cant." data-q2="${m.id}" value="${ped.has(m.id)&&b>0?1:''}" aria-label="Cantidad de ${esc(m.nombre)}" ${tipo!=='compra'&&b<=0?'disabled':''}></div>`}).join('')||'<p class="chico">Huamachuco está vacío. Primero registra una compra.</p>';
+ S.mv='est';pintaMat();
+ $('m-form').hidden=false;entra([$('m-form')],0,-14);$('m-form').scrollIntoView({block:'start',behavior:calma?'auto':'smooth'});
+}
+const cierraMov=()=>{mov=null;$('m-form').hidden=true;pintaMat()};
+async function guardaMov(){
+ const tipo=mov?.tipo,casa=$('n-casa').value,l=[...$('n-cant').querySelectorAll('[data-q2]')].map(i=>({material_id:+i.dataset.q2,cantidad:+i.value,costo:$('n-cant').querySelector(`[data-c="${i.dataset.q2}"]`)?.value||''})).filter(x=>x.cantidad>0);
+ if(!tipo)return;
+ if(tipo==='envio'&&!casa)return avisoSuelto('Escoge a qué casa se lleva.');
+ if(!$('n-quien').value.trim())return avisoSuelto('Falta quién lo hizo.');
+ if(!l.length)return avisoSuelto('Pon la cantidad de algún material.');
+ if(l.some(x=>!Number.isInteger(x.cantidad)))return avisoSuelto('Las cantidades van en unidades enteras.');
+ if(await guarda(()=>va(sb.rpc('limp_mover',{p_tipo:tipo,p_propiedad:tipo==='envio'?casa:null,p_fecha:$('n-fecha').value||null,p_quien:$('n-quien').value,p_lineas:l,p_nota:$('n-nota').value})),cierraMov))
+  avisoSuelto(tipo==='compra'?'La compra ya está en Huamachuco.':tipo==='envio'?`Anotado: salió para ${casa}.`:'Dado de baja.');
+}
+// ---- Hoja para los inquilinos: qué se llevó a su casa en el mes ----
+function pdfInq(mes,solo){
+ const m=+mes.slice(0,4)*12+ +mes.slice(5)-1,doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});let i=0;
+ for(const[c,col]of CASAS){
+  if(solo&&c!==solo)continue;
+  const e=S.kar.filter(x=>x.vigente&&x.tipo==='envio'&&x.propiedad===c&&x.fecha.startsWith(mes)).sort(ordenK);if(!e.length)continue;
+  if(i++)doc.addPage();
+  const por=S.mats.filter(t=>e.some(x=>x.material_id===t.id)).map(t=>{const f=e.filter(x=>x.material_id===t.id);return[t.nombre,[...new Set(f.map(x=>x.fecha))].map(x=>x.slice(8)+'/'+x.slice(5,7)).join(', '),String(f.reduce((s,x)=>s+x.cantidad,0))]});
+  doc.setFillColor(col).rect(18,18,4,17,'F');
+  doc.setTextColor(0).setFont('helvetica','bold').setFontSize(26).text(c,27,26);
+  doc.setFont('helvetica','normal').setFontSize(14).text('Materiales de limpieza, '+mesTx(m).toLowerCase(),27,34);
+  doc.setFontSize(12).text(doc.splitTextToSize('Esto es lo que se llevó a la casa este mes con el aporte mensual para productos de limpieza.',174),18,47);
+  doc.autoTable({startY:58,margin:{left:18,right:18},theme:'grid',head:[['Material','Días en que se llevó','Cantidad']],body:por,
+   styles:{fontSize:13,cellPadding:3,textColor:0,lineColor:[60,60,60],lineWidth:.3,valign:'middle'},headStyles:{fillColor:[235,235,235],textColor:0},
+   columnStyles:{0:{cellWidth:70},2:{cellWidth:30,halign:'center'}},didParseCell:d=>{if(d.section==='head'&&d.column.index===2)d.cell.styles.halign='center'}});
+  doc.setTextColor(60).setFontSize(10).text('Creando Hogares. Hoja al '+dma(iso(new Date())),18,285);
+ }
+ return i?doc.output('blob'):null;
+}
+function bajaInq(){
+ const mes=$('i-mes').value,casa=$('i-casa').value,m=+mes.slice(0,4)*12+ +mes.slice(5)-1,di=t=>{if(raiz.isConnected)$('i-tx').textContent=t};
+ const con=CASAS.filter(([c])=>(!casa||c===casa)&&S.kar.some(x=>x.vigente&&x.tipo==='envio'&&x.propiedad===c&&x.fecha.startsWith(mes))).map(x=>x[0]);
+ if(!con.length)return di(`En ${mesTx(m).toLowerCase()} no se anotó ninguna salida${casa?' a '+casa:''}. No hay hoja que bajar.`);
+ const sin=casa?[]:CASAS.map(x=>x[0]).filter(c=>!con.includes(c));
+ bajaPdf(()=>pdfInq(mes,casa),`Materiales ${casa?casa+' ':''}${mesTx(m)}.pdf`,t=>di(t+(t.startsWith('Descargado')&&sin.length?`. Sin hoja, porque no se llevó nada: ${sin.join(', ')}.`:'')));
+}
+function copiaFlor(c){
+ const l=matsAct().map(m=>({n:conN(c,m),...estadoEn(c,m.id)})),de=f=>l.filter(f).map(x=>x.n).join(', ')||'nada';
+ copia(`${c}, materiales de limpieza\nRevisado el ${dma(ultimaRev(c))}\n\nHay: ${de(x=>x.e==='hay')}\nPoco: ${de(x=>x.e==='poco'&&!x.rep)}\nFalta: ${de(x=>x.e==='falta'&&!x.rep)}\nSe llevó después: ${de(x=>x.rep)}`,'Copiado. Pégalo en el chat de Flor.');
+}
 // ---- Registro: buscar cualquier semana ----
 function pintaReg(){
  const hoy=actual(),m0=mesDe(hoy);S.b??={y:Math.floor(m0/12),m:m0%12,n:'',c:'',q:''};const b=S.b,H=S.hist,ops=(l,v)=>l.map(([k,t,d])=>`<option value="${esc(k)}" ${String(k)===String(v)?'selected':''} ${d?'disabled':''}>${esc(t)}</option>`).join('');
@@ -7642,11 +7823,11 @@ function pintaReg(){
  if(S.det&&!sem.includes(+S.det.split('|')[0]))S.det=null;
  $('registro').innerHTML=sem.map(n=>{const he=casas.filter(([c])=>de(n,c).some(x=>!x.corr)).length,cl=n===+b.n?'sel':n===hoy?'hoy':'';
   if(esLibre(n))return `<div class="colu lib ${cl}" style="--f:${casas.length+1}" data-n="${n}"><div class="cz"><h2>Libre</h2><span class="chico">${rango(n)}</span><span class="chico">Sin visitas</span></div></div>`;
-  return `<div class="colu ${cl}" style="--f:${casas.length+1}" data-n="${n}"><button class="cz" data-a="semana" data-v="${n}" aria-pressed="${n===+b.n}"><h2>Semana ${num(n)}</h2><span class="chico">${rango(n)}</span><span class="chico">${n>hoy&&!he?'Todavía no llega':he+' de '+casas.length+' registradas'}</span></button>${casas.map(([c,col])=>{const x=de(n,c).find(x=>!x.corr)||de(n,c)[0],k=n+'|'+c,v=S.vis[k];
+  return `<div class="colu ${cl}" style="--f:${casas.length+1}" data-n="${n}"><button class="cz" data-a="semana" data-v="${n}" aria-pressed="${n===+b.n}"><h2>Semana ${num(n)}</h2><span class="chico">${rango(n)}</span><span class="chico">${n>hoy&&!he?'Todavía no llega':he+' de '+casas.filter(([c])=>empezo(n,c)).length+' registradas'}</span></button>${casas.map(([c,col])=>{const x=de(n,c).find(x=>!x.corr)||de(n,c)[0],k=n+'|'+c,v=S.vis[k];
    return x?`<button class="casilla" style="--c:${col}" data-a="det" data-v="${k}" aria-pressed="${S.det===k}"><span class="n ${x.no.length?'mal':'ok'}">${x.tot-x.no.length} de ${x.tot}</span><b>${c}</b><span class="chico">${esc(x.f)}</span><span class="chico">${esc(x.q)}</span></button>`
-   :`<button class="casilla vacia" style="--c:${col}" disabled><b>${c}</b><span class="chico">${b.q?'Sin coincidencia':v?.d!=null?'Prevista '+diaTx(n,v.d):n>hoy?'Pendiente':'Sin registro'}</span></button>`}).join('')}</div>`}).join('');
+   :`<button class="casilla vacia" style="--c:${col}" disabled><b>${c}</b><span class="chico">${b.q?'Sin coincidencia':!empezo(n,c)?'Todavía no se limpiaba':v?.d!=null?'Prevista '+diaTx(n,v.d):n>hoy?'Pendiente':'Sin registro'}</span></button>`}).join('')}</div>`}).join('');
  const fila=(n,c)=>{const col=CASASR.find(x=>x[0]===c)[1];return de(n,c).map(x=>{const fo=S.fotos.filter(f=>f.id===x.foto||(f.tipo==='limpieza'&&f.k===x.k&&!x.corr));
-  return `<div class="rf ${x.corr?'vieja':''}" style="--c:${col}"><div><b><i class="pto"></i>${c}</b><br><span class="chico">${esc(x.codigo)}</span></div><div><b>${esc(x.f)}</b><br>${esc(x.q)}</div><div><b class="${x.no.length?'mal':'ok'}">${x.tot-x.no.length} de ${x.tot} tareas</b>${x.no.length?'. Faltó: '+esc(x.no.join(', ')):''}${x.obs?`<br>Observaciones: ${esc(x.obs)}`:''}<br><span class="chico">${x.corr?'Versión anterior, fue corregida. ':''}${esc(x.o)}, registrado ${esc(x.cu)}</span></div><div class="minis">${fo.map(f=>`<button data-a="foto" data-u="${esc(f.ruta)}" data-t="${esc(f.t)}" aria-label="Ver ${esc(f.t)}"><img data-ruta="${esc(f.ruta)}" alt=""></button>`).join('')||'<span class="chico">Sin foto</span>'}</div></div>`}).join('')};
+  return `<div class="rf ${x.corr?'vieja':''}" style="--c:${col}"><div><b><i class="pto"></i>${c}</b><br><span class="chico">${esc(x.codigo)}</span></div><div><b>${esc(x.f)}</b><br>${esc(x.q)}</div><div><b class="${x.no.length?'mal':'ok'}">${x.tot-x.no.length} de ${x.tot} tareas</b>${x.no.length?'. Faltó: '+esc(x.no.join(', ')):''}${x.obs?`<br>Observaciones: ${esc(x.obs)}`:''}${!x.corr&&txMat(x.k)?`<br>Materiales al llegar. ${esc(txMat(x.k))}`:''}<br><span class="chico">${x.corr?'Versión anterior, fue corregida. ':''}${esc(x.o)}, registrado ${esc(x.cu)}</span></div><div class="minis">${fo.map(f=>`<button data-a="foto" data-u="${esc(f.ruta)}" data-t="${esc(f.t)}" aria-label="Ver ${esc(f.t)}"><img data-ruta="${esc(f.ruta)}" alt=""></button>`).join('')||'<span class="chico">Sin foto</span>'}</div></div>`}).join('')};
  const dn=S.det?+S.det.split('|')[0]:+b.n,ds=dn&&!esLibre(dn)?(S.det?[S.det.split('|')[1]]:casas.map(x=>x[0])).map(c=>fila(dn,c)).join(''):'';
  $('reg-det').innerHTML=dn&&!esLibre(dn)?`<div class="caja"><div class="titulo" style="margin-bottom:10px"><h2>Semana ${num(dn)} de ${mesTx(M).toLowerCase()}</h2><span class="chico">${rango(dn)}</span></div>${ds||'<p class="chico">Esta semana no tiene limpiezas registradas.</p>'}</div>`:'<p class="chico" style="margin:10px 4px">Toca una casa para ver qué hizo, qué faltó y la foto. Toca el nombre de la semana para ver todas.</p>';
  animaReg();ponFotos();
@@ -7675,6 +7856,9 @@ async function clic(e){
   case'quita':guarda(()=>va(sb.from('limp_tareas').update({activa:false}).eq('id',+v)));return;
   case'cerrar':{const c=S.casa,n=S.semana,f=$('cierre').value;
    if(!f||f<lunes(n)||f>iso(fecha(n,6)))return avisoSuelto('Pon la fecha en que limpió, dentro de esa semana.');
+   const sr=matsAct().filter(x=>!revDe(clave(c))[x.id]).length;
+   if(sr&&!confirm(`Falta revisar ${sr} material${sr>1?'es':''} de ${c}.\n\n¿Cerrar la limpieza igual?`))return;
+   await cola;
    if(await guarda(()=>va(sb.rpc('limp_registrar',{p_propiedad:c,p_origen:'sistema',p_semanas:[{semana:lunes(n),fecha:f,personal_id:idDe(S.persona),hechas:tareas(c).filter(t=>reg(c).h[t])}]})),()=>{S.editar=false;delete S.fc[n+'|'+c]}))avisoSuelto(`${c} quedó en el Registro.`);return}
   case'reabrir':if(!confirm('¿Corregir esta limpieza?\n\nLa línea de ahora queda guardada como corregida, y la semana se vuelve a abrir para cerrarla bien.'))return;
    guarda(()=>va(sb.rpc('limp_corregir',{p_id:reg(S.casa).cerrada.id})));return;
@@ -7690,6 +7874,20 @@ async function clic(e){
   case'guardahoja':return guardaHoja();
   case'pasar':{const f=S.fotos.find(x=>x.id===+v);if(![...$('h-mes').options].some(o=>+o.value===f.m)||!CASAS.some(([c])=>c===f.c))return avisoSuelto('Esa hoja es de un mes que todavía no llega o de una casa que ya no está activa.');
    $('h-casa').value=f.c;$('h-mes').value=f.m;hoja={id:f.id,ruta:f.ruta};abreHoja('Copia lo que dice la hoja y guarda.');$('h-img').hidden=false;urlDe(f.ruta).then(u=>$('h-img').src=u,()=>{});$('v-fot').scrollIntoView({behavior:calma?'auto':'smooth'});return}
+  case'mat':{const[id,e]=v.split('|');marcaMat([+id],revDe(clave(S.casa))[id]===e?null:e);foco();return}
+  case'todohay':marcaMat(matsAct().filter(m=>!revDe(clave(S.casa))[m.id]).map(m=>m.id),'hay');return;
+  case'rmat':{const[i,id,e]=v.split('|'),x=leida.sem[i].m;x[id]===e?delete x[id]:x[id]=e;for(const y of b.closest('tr').querySelectorAll('[data-e]'))y.setAttribute('aria-pressed',x[id]===y.dataset.e);return}
+  case'rtodo':{const x=leida.sem[+v].m;for(const m of matsAct())x[m.id]??='hay';for(const y of $('rm-'+v).querySelectorAll('[data-e]'))y.setAttribute('aria-pressed',x[y.dataset.v.split('|')[1]]===y.dataset.e);return}
+  case'mv':S.mv=v;S.medit=false;if(mov)cierraMov();break;
+  case'mov':S.medit=false;return abreMov(v);
+  case'llevar':return abreMov('envio',v);
+  case'nomov':return cierraMov();
+  case'medit':S.medit=!S.medit;S.mv='est';if(mov)cierraMov();break;
+  case'quitamat':{const id=+v,q=enBase(id);if(confirm('¿Quitar '+nomMat(id)+' de la lista?'+(q>0?'\n\nTodavía hay '+q+' en Huamachuco.':'')+'\n\nLo ya anotado en el kardex se queda.'))guarda(()=>va(sb.from('limp_materiales').update({activo:false}).eq('id',id)));return}
+  case'anulamov':if(confirm('¿Anular este movimiento?\n\nNo se borra: queda en el kardex marcado como anulado.'))guarda(()=>va(sb.rpc('limp_anular_movimiento',{p_id:+v})));return;
+  case'kmas':S.kmas=(S.kmas||60)+60;break;
+  case'inq':return bajaInq();
+  case'copiaflor':return copiaFlor(v);
   case'descarta':if(confirm('¿Descartar esta foto de la hoja?'))guarda(()=>va(sb.from('limp_fotos').update({anulada:true}).eq('id',+v)));return;
  }
  pinta();
@@ -7706,6 +7904,11 @@ async function cambia(e){
   return}
  if(q){const x={...S.vis[q],cod:t.value};await guarda(()=>guardaVisitas([visita(q,x)]));document.getElementById(t.id)?.focus({preventScroll:true});return}
  if(r){const s=leida.sem[i];if(r==='t')s.t[t.dataset.t]=t.checked;else s[r]=t.value;return}
+ if(t.dataset.min){const n=Number(t.value);if(t.value===''||!Number.isInteger(n)||n<0){avisoSuelto('Pon un número entero.');pinta();return}await guarda(()=>va(sb.from('limp_materiales').update({minimo:n}).eq('id',+t.dataset.min)));return}
+ if(t.dataset.fijo){await guarda(()=>va(sb.from('limp_materiales').update({fijo:t.checked}).eq('id',+t.dataset.fijo)));return}
+ if(t.dataset.fn){const[c,id]=t.dataset.fn.split('|'),n=Number(t.value);if(t.value===''||!Number.isInteger(n)||n<0||n>99){avisoSuelto('Pon un número entero.');pinta();return}await guarda(()=>va(sb.from('limp_fijos').upsert({propiedad:c,material_id:+id,cantidad:n},{onConflict:'propiedad,material_id'})));return}
+ if(['lz-k-mat','lz-k-casa','lz-k-mes'].includes(t.id)){S.kmas=0;pintaMat();return}
+ if(t.id==='lz-ini'){const c=S.casa,n=+t.value;await guarda(()=>va(sb.from('limp_inicio').upsert({propiedad:c,desde:lunes(n)},{onConflict:'propiedad'})));return}
  if(t.id==='lz-cierre'){S.fc[clave(S.casa)]=t.value;return}
  if(t.id==='lz-semana'){S.semana=+t.value;bajaTx='';pinta();return}
  const f=t.files&&[...t.files];
@@ -7720,17 +7923,32 @@ async function cambia(e){
 function envia(e){
  e.preventDefault();
  if(e.target.id==='lz-form')return guardaForm();
+ if(e.target.id==='lz-m-form')return guardaMov();
+ if(e.target.id==='lz-m-mas'){const t=$('m-mas-t').value.trim();if(!t)return;
+  guarda(()=>va(sb.from('limp_materiales').insert({nombre:t})).catch(x=>{throw x.code==='23505'?new Error('ese material ya está en la lista'):x}),()=>{$('m-mas-t').value=''}).then(()=>$('m-mas-t')?.focus());return}
  if(e.target.id==='lz-mas'){const t=$('mas-t').value.trim(),c=S.casa;if(!t)return;
   guarda(()=>va(sb.from('limp_tareas').insert({propiedad:c,nombre:t})).catch(x=>{throw x.code==='23505'?new Error('esa tarea ya está en la rutina de '+c):x}),()=>{S.editar=true}).then(()=>$('mas-t')?.focus())}
 }
 addEventListener('resize',()=>{if(raiz.isConnected)pastilla()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&raiz.isConnected&&(S.menu||S.abierto)){S.menu=S.abierto=false;pinta()}});
 
-const PLANTILLA=`<div class="cab"><div class="marcoz"><div class="pest" role="tablist"><i id="lz-pill"></i><button role="tab" id="lz-t-lim" aria-selected="true">Limpieza</button><button role="tab" id="lz-t-fot" aria-selected="false">Fotos</button><button role="tab" id="lz-t-reg" aria-selected="false">Registro</button><button role="tab" id="lz-t-vis" aria-selected="false">Visitas</button><button role="tab" id="lz-t-per" aria-selected="false">Personal</button></div><label for="lz-semana" id="lz-l-sem">Semana<select id="lz-semana"></select></label></div></div>
+const PLANTILLA=`<div class="cab"><div class="marcoz"><div class="pest" role="tablist"><i id="lz-pill"></i><button role="tab" id="lz-t-lim" aria-selected="true">Limpieza</button><button role="tab" id="lz-t-mat" aria-selected="false">Materiales</button><button role="tab" id="lz-t-fot" aria-selected="false">Fotos</button><button role="tab" id="lz-t-reg" aria-selected="false">Registro</button><button role="tab" id="lz-t-vis" aria-selected="false">Visitas</button><button role="tab" id="lz-t-per" aria-selected="false">Personal</button></div><label for="lz-semana" id="lz-l-sem">Semana<select id="lz-semana"></select></label></div></div>
 <section id="lz-v-lim">
  <div class="arriba"><div class="caja paso"><h2>1. Escoger personal</h2><div class="combo" id="lz-combo"></div></div>
  <div class="caja paso" id="lz-p2"><h2>2. Escoger propiedad</h2><div class="casas" id="lz-casas"></div></div></div>
  <div class="caja paso" id="lz-p3"></div>
+</section>
+
+<section id="lz-v-mat" hidden>
+ <div class="caja"><div class="mbar"><div class="sub" role="group" aria-label="Qué ver"><button id="lz-mb-est" data-a="mv" data-v="est">Estado</button><button id="lz-mb-kar" data-a="mv" data-v="kar">Kardex</button><button id="lz-mb-inq" data-a="mv" data-v="inq">Inquilinos</button></div>
+  <div class="lzacc" data-w><button class="prim" data-a="mov" data-v="compra">Comprar</button><button class="suave" data-a="mov" data-v="envio">Llevar</button><button class="suave" data-a="mov" data-v="baja">Baja</button><button class="suave" data-a="medit" id="lz-m-editar"></button></div></div>
+  <form id="lz-m-form" hidden data-w style="scroll-margin-top:90px"><h2 id="lz-n-tit"></h2>
+   <div class="form"><label class="c" for="lz-n-casa">Casa<select id="lz-n-casa"></select></label><label class="c" for="lz-n-fecha">Fecha<input type="date" id="lz-n-fecha" min="2026-12-01" required></label><label class="c" for="lz-n-quien">Quién<input type="text" id="lz-n-quien" list="lz-gentes" maxlength="60" required></label><datalist id="lz-gentes"></datalist></div>
+   <div class="cant" id="lz-n-cant"></div><input type="text" id="lz-n-nota" maxlength="200" aria-label="Nota" style="margin-top:12px">
+   <div class="fin"><button class="prim">Guardar</button><button type="button" class="suave" data-a="nomov">Cancelar</button></div></form>
+  <div id="lz-mv-est"><div id="lz-m-stock"></div><form class="masf" id="lz-m-mas" hidden data-w><input type="text" id="lz-m-mas-t" maxlength="60" aria-label="Material nuevo" placeholder="Material nuevo"><button class="suave">Añadir</button></form></div>
+  <div id="lz-mv-kar" hidden><div class="tres"><select id="lz-k-mat" aria-label="Material"></select><select id="lz-k-casa" aria-label="Lugar"></select><select id="lz-k-mes" aria-label="Mes"></select></div><div id="lz-k-lista"></div></div>
+  <div id="lz-mv-inq" hidden><p class="chico">Lo que se llevó a cada casa en el mes, sin montos.</p><div class="tres"><select id="lz-i-casa" aria-label="Casa"></select><select id="lz-i-mes" aria-label="Mes"></select><button class="prim" data-a="inq">Descargar</button></div><span class="chico" id="lz-i-tx" role="status"></span></div></div>
 </section>
 
 <section id="lz-v-per" hidden>
@@ -7774,11 +7992,11 @@ const PLANTILLA=`<div class="cab"><div class="marcoz"><div class="pest" role="ta
 `;
 async function abrir(caja){
  try{await traer()}catch(e){
-  if(/limp_/.test(e.message||'')||['42P01','PGRST205'].includes(e.code)){caja.innerHTML='<div class="caja"><div class="cabecera-tarjeta"><h4>Falta un paso en la base</h4></div><p class="vacio" style="text-align:left">Corre <b>limpieza-casas.sql</b> en Supabase y vuelve a tocar esta pestaña.</p></div>'.replace(/caja"/g,'tarjeta"');return}
+  if(/limp_/.test(e.message||'')||['42P01','PGRST205'].includes(e.code)){caja.innerHTML=('<div class="caja"><div class="cabecera-tarjeta"><h4>Falta un paso en la base</h4></div><p class="vacio" style="text-align:left">Corre <b>'+(/limp_(materiales|kardex|revision|inicio|fijos)/.test(e.message||'')?'materiales-limpieza.sql':'limpieza-casas.sql')+'</b> en Supabase y vuelve a tocar esta pestaña.</p></div>').replace(/caja"/g,'tarjeta"');return}
   throw e;
  }
  raiz=document.createElement('div');raiz.className='lz';raiz.innerHTML=PLANTILLA;caja.innerHTML='';caja.appendChild(raiz);
- A={};R={};hoja=leida=null;bajaTx='';S.abierto=S.menu=S.editar=false;S.ficha=null;
+ A={};R={};hoja=leida=null;bajaTx='';S.abierto=S.menu=S.editar=S.medit=false;S.ficha=null;mov=null;
  S.semana||=actual();
  raiz.addEventListener('click',clic);raiz.addEventListener('change',cambia);raiz.addEventListener('submit',envia);
  for(const v of ORDEN)$('t-'+v).onclick=()=>{S.vista=v;pinta()};
@@ -7919,6 +8137,11 @@ const MANUAL = [
   {id:"limpieza", titulo:"Limpieza", temas:["alq-limpieza"], html:`
     <ul>
       <li><b>Limpieza</b>: escoges quién, la casa, y marcas lo que se hizo. Al cerrar pasa al Registro.</li>
+      <li><b>Materiales</b>: lo que se compra entra al almacén de <b>Huamachuco</b> y de ahí se lleva a las casas. La tabla dice cuánto queda ahí y qué hay, queda poco o falta en cada casa.</li>
+      <li>En cada visita se marca, al llegar, si de cada material <b>hay, queda poco o falta</b>. Va en la misma hoja de la cocina, arriba de las tareas.</li>
+      <li>Escoba, trapeador y recogedor son <b>fijos</b>: la tabla dice cuántos tiene cada casa. Se cambia en <b>Editar</b>. Llevar uno nuevo no suma, porque reemplaza al gastado.</li>
+      <li>El <b>kardex</b> no se borra: un error se <b>anula</b> y queda a la vista. El costo es solo un dato: el gasto se anota en Egresos.</li>
+      <li><b>Inquilinos</b>: lo que se llevó a su casa en el mes, con cantidades y sin montos.</li>
       <li><b>Fotos</b>: subes la foto de la hoja de la cocina y la pasas ahí mismo. También las fotos de cómo quedó.</li>
       <li><b>Registro</b>: qué se hizo en cualquier semana, quién y cuándo. <b>No se borra</b>: si corriges, la línea anterior queda.</li>
       <li><b>Visitas</b>: qué día va cada quien. Abajo, <b>Descargar mes</b> baja la hoja para la puerta de la cocina.</li>
